@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BrokeragePlatform.Domain\BrokeragePlatform.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Investors\" />
+    <Folder Include="Market\" />
+    <Folder Include="Common\" />
+    <Folder Include="Orders\" />
+    <Folder Include="Portfolio\" />
+    <Folder Include="Wallet\" />
+  </ItemGroup>
+
+</Project>

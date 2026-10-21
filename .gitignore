@@ -1,0 +1,78 @@
+# =====================
+# .NET / C# Build Outputs
+# =====================
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.cache
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+[Tt]est[Rr]esult*/
+[Bb]uild[Rr]esult*/
+[Oo]utput/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# =====================
+# Visual Studio / Rider
+# =====================
+.vs/
+.idea/
+.vscode/
+*.userosscache
+*.sln.cache
+*.nupkg
+*.snupkg
+*.tmp
+*.log
+*.old
+*.bak
+
+# =====================
+# NuGet / Packages
+# =====================
+packages/
+*.nupkg
+project.lock.json
+.project.json
+
+# =====================
+# Secrets & Config (مهم!)
+# =====================
+appsettings.Development.json
+appsettings.Production.json
+*.local.json
+.env
+.env.*
+connectionStrings.config
+
+# =====================
+# EF Core Migrations temp
+# =====================
+*.sqlite
+*.db
+*.mdf
+*.ldf
+
+# =====================
+# Docker
+# =====================
+*.tar
+*.zip
+*.gz
+Dockerfile.backup
+
+# =====================
+# Logs & Temp
+# =====================
+*.log
+logs/
+*.e2e/
+npm-debug.log*
+yarn-error.log*

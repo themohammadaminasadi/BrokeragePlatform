@@ -1,0 +1,6 @@
+@BrokeragePlatform.Api_HostAddress = http://localhost:5075
+
+GET {{BrokeragePlatform.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

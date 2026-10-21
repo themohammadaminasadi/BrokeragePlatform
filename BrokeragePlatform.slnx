@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="BrokeragePlatform.Api/BrokeragePlatform.Api.csproj" />
+  <Project Path="BrokeragePlatform.AppHost/BrokeragePlatform.AppHost.csproj" />
+  <Project Path="BrokeragePlatform.Application/BrokeragePlatform.Application.csproj" />
+  <Project Path="BrokeragePlatform.Domain/BrokeragePlatform.Domain.csproj" />
+  <Project Path="BrokeragePlatform.Infrastructure/BrokeragePlatform.Infrastructure.csproj" />
+  <Project Path="BrokeragePlatform.ServiceDefaults/BrokeragePlatform.ServiceDefaults.csproj" />
+</Solution>
