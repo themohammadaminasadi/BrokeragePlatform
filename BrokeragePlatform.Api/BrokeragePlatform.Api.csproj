@@ -7,10 +7,17 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Asp.Versioning.Mvc" Version="10.2.1" />
+    <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" Version="10.2.1" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12" />
+    
+	  <PackageReference Include="Swashbuckle.AspNetCore" Version="10.3.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore.Swagger" Version="10.3.1" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\BrokeragePlatform.Domain\BrokeragePlatform.Domain.csproj" />
+    <ProjectReference Include="..\BrokeragePlatform.Infrastructure\BrokeragePlatform.Infrastructure.csproj" />
     <ProjectReference Include="..\BrokeragePlatform.ServiceDefaults\BrokeragePlatform.ServiceDefaults.csproj" />
   </ItemGroup>
 

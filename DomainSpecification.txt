@@ -1,0 +1,35 @@
+﻿Investor : سرمایه گذار
+	Investor Individual : سرمایه گذاری حقیقی
+	Investor Legal : سرمایه گذار حقوقی
+
+-- یه نمونه API رو حتماً باید Deprecate شود.
+--یک نمونه ی API زمانی که درخواست جوابش رو بده و بگو این API به زودی عوض میشود. 
+
+--Authorization بزار روی سایت که هر کسی نتواند آن را ببیند 
+--Healthy بودن رو چک کن روی هاست جلسه ی 4 دقیقه ی 1:02:00
+
+
+CORS : 
+	اپلیکیشنی که من نوشتم الان همه میتوانند بهش ریکوست بزنند ولی من میخواهم کسی با دامنه و وربی خاصی بتواند بهش
+	درخواست بزند. 
+   options.AddPolicy(name: MyAllowSpecificOrigins,
+                      policy  =>
+                      {
+                          policy.WithOrigins("http://example.com",
+                                              "http://www.contoso.com");
+                      });
+                      فقط example , contoso بهت میتوانند درخواست بزنند.
+
+ policy.WithOrigins("http://example.com",
+                                "http://www.contoso.com")
+                    .WithMethods("PUT", "DELETE", "GET");
+میتوانید بگویید از این example ورب delete , .... اضافه کنید. 
+
+
+میتوانید یکسری از متدها رو از این CORS اثسنا قائل شو براشون :
+  [DisableCors]
+    [HttpGet("{action}")]
+    public IActionResult GetValues2() =>
+        ControllerContext.MyDisplayRouteInfo();
+
+

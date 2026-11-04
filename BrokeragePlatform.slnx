@@ -1,8 +1,21 @@
 <Solution>
-  <Project Path="BrokeragePlatform.Api/BrokeragePlatform.Api.csproj" />
-  <Project Path="BrokeragePlatform.AppHost/BrokeragePlatform.AppHost.csproj" />
-  <Project Path="BrokeragePlatform.Application/BrokeragePlatform.Application.csproj" />
-  <Project Path="BrokeragePlatform.Domain/BrokeragePlatform.Domain.csproj" />
-  <Project Path="BrokeragePlatform.Infrastructure/BrokeragePlatform.Infrastructure.csproj" />
-  <Project Path="BrokeragePlatform.ServiceDefaults/BrokeragePlatform.ServiceDefaults.csproj" />
+  <Folder Name="/Docs/">
+    <File Path="DomainSpecification.txt" />
+  </Folder>
+  <Folder Name="/src/" />
+  <Folder Name="/src/InvestorService/">
+    <Project Path="BrokeragePlatform.Infrastructure/BrokeragePlatform.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/InvestorService/Core/">
+    <Project Path="BrokeragePlatform.Application/BrokeragePlatform.Application.csproj" />
+    <Project Path="BrokeragePlatform.Domain/BrokeragePlatform.Domain.csproj" />
+  </Folder>
+  <Folder Name="/src/InvestorService/Presentation/">
+    <Project Path="BrokeragePlatform.Api/BrokeragePlatform.Api.csproj" />
+    <Project Path="BrokeragePlatform.AppHost/BrokeragePlatform.AppHost.csproj" />
+    <Project Path="BrokeragePlatform.ServiceDefaults/BrokeragePlatform.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/src/InvestorService/Shared/">
+    <Project Path="BrokeragePlatform.SharedPresentation/BrokeragePlatform.SharedPresentation.csproj" Id="cb43c26a-df00-484e-bb57-a392e5f30556" />
+  </Folder>
 </Solution>

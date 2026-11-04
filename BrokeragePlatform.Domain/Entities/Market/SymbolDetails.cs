@@ -1,0 +1,15 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace BrokeragePlatform.Domain.Entities.Market
+{
+    public class SymbolDetails
+    {
+        public int SymbolDetailId { get; set; }
+        public decimal FromPrice { get; set; }
+        public decimal ToPrice { get; set; }
+
+        public Symbol Symbol { get; set; }
+    }
+}

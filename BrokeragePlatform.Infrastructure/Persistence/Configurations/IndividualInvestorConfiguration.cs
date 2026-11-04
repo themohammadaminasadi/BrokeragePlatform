@@ -1,4 +1,5 @@
-﻿using BrokeragePlatform.Domain.Models.Investors;
+﻿using BrokeragePlatform.Domain.Entities.Investors;
+
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
@@ -11,7 +12,7 @@ namespace BrokeragePlatform.Infrastructure.Persistence.Configurations
     {
         public void Configure(EntityTypeBuilder<IndividualInvestor> builder)
         {
-            throw new NotImplementedException();
+            builder.ToTable("Individuals");
         }
     }
 }

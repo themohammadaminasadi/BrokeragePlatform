@@ -1,4 +1,5 @@
-﻿using BrokeragePlatform.Domain.Models.Investors;
+﻿using BrokeragePlatform.Domain.Entities.Investors;
+
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
