@@ -11,6 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\BrokeragePlatform.MarketSimulator.Infrastructure\BrokeragePlatform.MarketSimulator.Infrastructure.csproj" />
     <ProjectReference Include="..\BrokeragePlatform.ServiceDefaults\BrokeragePlatform.ServiceDefaults.csproj" />
   </ItemGroup>
 

@@ -10,7 +10,6 @@
     <Folder Include="Dtos\Investor\" />
     <Folder Include="Dtos\Order\" />
     <Folder Include="Dtos\Symbols\" />
-    <Folder Include="Interfaces\" />
   </ItemGroup>
 
 
