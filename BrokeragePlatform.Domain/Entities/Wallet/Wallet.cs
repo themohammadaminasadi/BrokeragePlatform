@@ -1,6 +1,8 @@
 ﻿using BrokeragePlatform.Domain.Entities.Investors;
+using BrokeragePlatform.Domain.Shared.Exceptions;
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Transactions;
 
@@ -40,7 +42,60 @@ namespace BrokeragePlatform.Domain.Entities.Wallet
 
         public IReadOnlyCollection<WalletTransaction> Transactions
             => _transactions.AsReadOnly();
-        
 
+        protected Wallet(){ }
+
+        public static Wallet UpdateReserve( decimal reserveBalance)
+        {
+            var Wallet = new Wallet();  
+            Wallet.ReserveBalance += reserveBalance;
+            return Wallet;
+
+        }
+
+        public void RegisterTransaction(decimal amount,WalletTransactionType type,
+            string description = "") 
+        {
+            if (type == WalletTransactionType.Withdrawal && AvailableBalance < amount) 
+            {
+                throw new DomainException("موجودی کافی برای برداشت وجود ندارد");
+            }
+
+            switch (type) //چه طوری عملیاتی انجام شده است ؟
+            {
+                case WalletTransactionType.Deposit:
+                    Balance += amount;
+                    break;
+                case WalletTransactionType.Withdrawal: 
+                    Balance -= amount;
+                    break;
+                case WalletTransactionType.Reserve:
+                    ReserveBalance += amount;
+                    break;
+                case WalletTransactionType.Release:
+                    if (amount > ReserveBalance)
+                    {
+                        throw new DomainException("مبلغ آزاد سازی بیشتر از مبلغ رزوز شده است و قابل قبول نیست");
+                    }
+                    ReserveBalance -= amount;
+                    break;
+                case WalletTransactionType.TradeSettlement:
+                    if (amount > ReserveBalance)
+                        throw new InvalidOperationException("مبلغ تسویه نمی‌تواند بیشتر از مبلغ رزرو شده باشد.");
+                    ReserveBalance -= amount;
+                    Balance -= amount;
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(type), $"نوع تراکنش {type} تعریف نشده است.");
+
+            }
+
+            var Transaction = new WalletTransaction(this.Id,amount,type,Balance,
+                ReserveBalance);
+
+
+            _transactions.Add(Transaction);
+
+        }
     }
 }

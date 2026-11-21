@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Folder Include="Exception\Investor\" />
+    <Folder Include="Exception\Symbol\" />
+  </ItemGroup>
+
 </Project>

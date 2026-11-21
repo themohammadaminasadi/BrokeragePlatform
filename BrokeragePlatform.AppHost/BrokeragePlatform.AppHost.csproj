@@ -11,6 +11,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BrokeragePlatform.Api\BrokeragePlatform.Api.csproj" />
+    <ProjectReference Include="..\BrokeragePlatform.MarketSimulator.Api\BrokeragePlatform.MarketSimulator.Api.csproj" />
+    <ProjectReference Include="..\BrokeragePlatform.OMS.Api\BrokeragePlatform.OMS.Api.csproj" />
   </ItemGroup>
 
 </Project>

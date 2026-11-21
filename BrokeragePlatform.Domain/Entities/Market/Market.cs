@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.IO.Pipes;
 using System.Text;
+using BrokeragePlatform.Domain.Shared.Exceptions;
 
 namespace BrokeragePlatform.Domain.Entities.Market;
 /// <summary>
@@ -53,7 +54,7 @@ public class Market
     {
         if (!string.IsNullOrWhiteSpace(code))
         {
-            throw new Exception("کد بازار نمیتواند خالی باشد");
+            throw new DomainException("کد بازار نمیتواند خالی باشد");
         }
 
         Code = code.Trim();
@@ -63,7 +64,7 @@ public class Market
     {
         if (!string.IsNullOrWhiteSpace(name))
         {
-            throw new Exception("نام بازار نمیتواند خالی باشد");
+            throw new DomainException("نام بازار نمیتواند خالی باشد");
         }
         Name = name;
     }

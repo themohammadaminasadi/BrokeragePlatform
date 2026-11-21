@@ -18,4 +18,30 @@
   <Folder Name="/src/InvestorService/Shared/">
     <Project Path="BrokeragePlatform.SharedPresentation/BrokeragePlatform.SharedPresentation.csproj" Id="cb43c26a-df00-484e-bb57-a392e5f30556" />
   </Folder>
+  <Folder Name="/src/MarketSimulator/">
+    <Project Path="BrokeragePlatform.MarketSimulator.Infrastructure/BrokeragePlatform.MarketSimulator.Infrastructure.csproj" Id="b3181749-0e30-4583-b19e-50fbbcc0881f" />
+  </Folder>
+  <Folder Name="/src/MarketSimulator/Core/">
+    <Project Path="BrokeragePlatform.MarketSimulator.Application/BrokeragePlatform.MarketSimulator.Application.csproj" Id="d6f3733a-5e33-4f3e-9253-242c60edbf40" />
+    <Project Path="BrokeragePlatform.MarketSimulator.Domain/BrokeragePlatform.MarketSimulator.Domain.csproj" Id="5d1c868a-4b89-4c09-bdfa-597d3558eea9" />
+  </Folder>
+  <Folder Name="/src/MarketSimulator/Presentation/">
+    <Project Path="BrokeragePlatform.MarketSimulator.Api/BrokeragePlatform.MarketSimulator.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/OrderManagementSystem/">
+    <Project Path="BrokeragePlatform.OMS.Infrastructure/BrokeragePlatform.OMS.Infrastructure.csproj" Id="8ba31c33-2235-4274-a57a-a404780c02a6" />
+  </Folder>
+  <Folder Name="/src/OrderManagementSystem/Core/">
+    <Project Path="BrokeragePlatform.OMS.Application/BrokeragePlatform.OMS.Application.csproj" Id="212df024-b2ce-48e9-89bf-76bee2c9fd1b" />
+    <Project Path="BrokeragePlatform.OMS.Domain/BrokeragePlatform.OMS.Domain.csproj" Id="5894e19f-eee2-4a8e-8b7d-a8f2ba8c64e8" />
+  </Folder>
+  <Folder Name="/src/OrderManagementSystem/Presentation/">
+    <Project Path="BrokeragePlatform.OMS.Api/BrokeragePlatform.OMS.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/OrderManagementSystem/Shared/">
+    <Project Path="BrokeragePlatform.OMS.SharedPresentation/BrokeragePlatform.OMS.SharedPresentation.csproj" Id="bcb55c90-a5ff-4ba8-8f12-8cd2a90a32b2" />
+  </Folder>
+  <Folder Name="/src/Shared/">
+    <Project Path="BrokeragePlatform.MarketSimulator.SharedPresentation/BrokeragePlatform.MarketSimulator.SharedPresentation.csproj" Id="8101ee64-34dc-4eab-afe4-938c92a13828" />
+  </Folder>
 </Solution>

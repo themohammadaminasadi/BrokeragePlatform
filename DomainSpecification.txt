@@ -33,3 +33,13 @@ CORS :
         ControllerContext.MyDisplayRouteInfo();
 
 
+-- در کجا میشود از hash set استفاده کرد ؟ 
+
+--از اینترفیس IAggeratgation Root باید استفاده بکنم 
+
+چیزهایی که با استفاده شود در پروژه : 
+1- package of cohesion 
+2- IAggeragation Root 
+3- hash set 
+4- Create System Sign on (SSO)
+5- Object Storage 

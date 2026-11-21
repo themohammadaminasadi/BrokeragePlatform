@@ -1,5 +1,7 @@
 ﻿using BrokeragePlatform.Domain.Entities.Investors;
 using BrokeragePlatform.Domain.Entities.Market;
+using BrokeragePlatform.Domain.Entities.Orders;
+using BrokeragePlatform.Domain.Entities.Wallet;
 using BrokeragePlatform.Infrastructure.Persistence.Configurations;
 using BrokeragePlatform.Infrastructure.Persistence.Configurations.Market;
 using Microsoft.EntityFrameworkCore;
@@ -17,11 +19,14 @@ namespace BrokeragePlatform.Infrastructure.Persistence.Contexts
         }
 
         public DbSet<Investor> Investors { get; set; }
+        public DbSet<TradingAccount> TradingAccounts { get; set; }
         public DbSet<SymbolDetails> SymbolDetails { get; set; }
         public DbSet<IndividualInvestor> IndividualInvestor { get; set; }
         public DbSet<LegalInvestor> LegalInvestor { get; set; }
         public DbSet<Market> Markets { get; set; }
         public DbSet<Symbol> Symbols { get; set; }
+        public DbSet<Order> Orders { get; set; }
+        public DbSet<Wallet> Wallets { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -29,9 +34,11 @@ namespace BrokeragePlatform.Infrastructure.Persistence.Contexts
             modelBuilder.ApplyConfiguration<Investor>(new InverstorConfiguration());
             modelBuilder.ApplyConfiguration<IndividualInvestor>(new IndividualInvestorConfiguration());
             modelBuilder.ApplyConfiguration<LegalInvestor>(new LegalInvestorConfiguration());
+            modelBuilder.ApplyConfiguration<Order>(new OrderConfiguration());
             modelBuilder.ApplyConfiguration<Market>(new MarkertConfiguration());
             modelBuilder.ApplyConfiguration<Symbol>(new SymbolConfiguration());
             modelBuilder.ApplyConfiguration<SymbolDetails>(new SymbolDetailConfiguration());
+            modelBuilder.ApplyConfiguration<Wallet>(new WalletConfiguration());
             base.OnModelCreating(modelBuilder);
         }
     }

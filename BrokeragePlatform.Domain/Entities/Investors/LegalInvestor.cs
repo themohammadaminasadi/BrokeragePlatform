@@ -37,7 +37,7 @@ namespace BrokeragePlatform.Domain.Entities.Investors
 
         public void SetNationalIdentifier(string nationalIdentifier)
         {
-            if (string.IsNullOrEmpty(NationalIdentifier) || NationalIdentifier.Length <= 0)
+            if (string.IsNullOrEmpty(nationalIdentifier) || nationalIdentifier.Length <= 0)
             {
                 throw new ArgumentException("شناسه ملی شرکت نمیتواند خالی باشد",nameof(nationalIdentifier));
             }

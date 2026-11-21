@@ -7,6 +7,12 @@ public record Error(string Code, string Message)
     public static readonly Error None = new(string.Empty, string.Empty);
     public static readonly Error NullValue = new("Error.Nullable", "A null value was encountered");
     public static readonly Error InvestorNotFound = new("Investor.NotFound", "Investor was not found");
+    public static readonly Error PortfolioNotFound = new("Portfolio.NotFound", "Portfolio was not found");
+    public static readonly Error InevstorNotActive = new("Investor.NotActive", "Investor was not Active");
+    public static readonly Error SymbolNotActive = new("Symbol.NotActive", "Symbol was not Active");
+    public static readonly Error SymbolNotBetweenRange = new("Symbol.NotBetweenRange", "Symbol was Not Between Range");
+    public static readonly Error WalletNotActive = new("Wallet.NotActive", "Wallet was not Active");
+    public static readonly Error SymbolNotFound = new("Symbol.NotFound", "Symbol was not NotFound");
 }
 
 public class Result

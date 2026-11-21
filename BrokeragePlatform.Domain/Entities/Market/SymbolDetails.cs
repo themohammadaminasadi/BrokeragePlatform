@@ -10,6 +10,8 @@ namespace BrokeragePlatform.Domain.Entities.Market
         public decimal FromPrice { get; set; }
         public decimal ToPrice { get; set; }
 
+        //public bool IsActive { get; set; } ??
+
         public Symbol Symbol { get; set; }
     }
 }

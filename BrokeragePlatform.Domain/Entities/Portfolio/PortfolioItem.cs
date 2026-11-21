@@ -1,4 +1,5 @@
 ﻿using BrokeragePlatform.Domain.Entities.Market;
+using BrokeragePlatform.Domain.Exception.Portfolio;
 using System;
 using System.Collections.Generic;
 using System.Security.AccessControl;
@@ -33,7 +34,7 @@ namespace BrokeragePlatform.Domain.Entities.Portfolio
         internal PortfolioItem(Guid portfolioId , int symbolId , decimal quantity)
         {
             if (portfolioId == Guid.Empty)
-                throw new Exception("شناسه پرتفو نمیتواند خالی باشد");
+                throw new PortfolioDomainException("شناسه پرتفو نمیتواند خالی باشد");
             if (symbolId <= 0)
                 throw new ArgumentException("شناسه ی نماد نمیتواند کوچک از صفر باشد", nameof(symbolId));
 

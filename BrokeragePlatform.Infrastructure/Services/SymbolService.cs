@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Xml.Schema;
 
 namespace BrokeragePlatform.Infrastructure.Services
 {
@@ -58,6 +59,16 @@ namespace BrokeragePlatform.Infrastructure.Services
             return true;
         }
 
+        public async Task<bool> ExistsSymbol(int id)
+        {
+            return await _context.Symbols.AnyAsync(x => x.Id == id);
+        }
+
+        public async Task<bool> ExistsSymbol(string code)
+        {
+            return await _context.Symbols.AnyAsync(x => x.Code == code);
+        }
+
         public async Task<List<Symbol>> GetAllAsync()
         {
             return await _context.Symbols.AsNoTracking().ToListAsync();
@@ -71,6 +82,40 @@ namespace BrokeragePlatform.Infrastructure.Services
                 throw new Exception("نمادی پیدا نشد");
 
             return Symbol;
+        }
+
+        public async Task<Symbol?> GetAsync(string code)
+        {
+            return await _context.Symbols.FirstOrDefaultAsync(x=>x.Code == code)
+                ??throw new Exception("نماد مورد نظر وجود ندارد ");
+        }
+
+        public async Task<bool> IsActive(int id)
+        {
+            return await _context.Symbols.AnyAsync(x=>x.Id == id && x.SymbolStatus == Domain.Enums.Symbol.SymbolStatus.Actived);
+        }
+
+        public async Task<bool> IsActive(string code)
+        {
+            return await _context.Symbols.AnyAsync(x => x.Code== code && x.SymbolStatus == Domain.Enums.Symbol.SymbolStatus.Actived);
+        }
+
+        public async Task<bool> IsRangePrice(decimal price, int id)
+        {
+            return await _context.Symbols
+                .AsNoTracking()
+                .Where(x => x.Id == id)
+                .SelectMany(s => s.SymbolDetails)
+                .AnyAsync(p => price >= p.FromPrice && price <= p.ToPrice);
+        }
+
+        public async Task<bool> IsRangePrice(decimal price, string code)
+        {
+            return await _context.Symbols
+                .AsNoTracking()
+                .Where(x => x.Code == code)
+                .SelectMany(x=>x.SymbolDetails)
+                .AnyAsync(p => price >= p.FromPrice && price <= p.ToPrice);
         }
     }
 }

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace BrokeragePlatform.Domain.Entities.Orders
+namespace BrokeragePlatform.OMS.Domain.Entities.Orders
 {
     /// <summary>
     /// سفارش از چه نوعی هست خرید یا فروش ؟

@@ -1,8 +1,11 @@
 ﻿using Asp.Versioning;
 using Asp.Versioning.ApiExplorer;
 using BrokeragePlatform.Api;
+using BrokeragePlatform.Api.Extensions;
 using BrokeragePlatform.Api.HealthChecks;
+using BrokeragePlatform.Application;
 using BrokeragePlatform.Application.Interfaces;
+using BrokeragePlatform.Infrastructure;
 using BrokeragePlatform.Infrastructure.Persistence.Contexts;
 using BrokeragePlatform.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
@@ -25,6 +28,19 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddTransient<IConfigureOptions<SwaggerGenOptions>, ConfigureSwaggerOptions>();
 builder.Services.AddSwaggerGen();
 
+string ConnectionString = builder.Configuration.GetConnectionString("DefaultConnection") ??
+                  throw new InvalidOperationException("Connection String 'DefaultConnection' not found");
+
+var MyAllowSpecificOrigins = "_myAllowSpecificOrigins";
+
+
+
+builder.Services
+    .AddCors(MyAllowSpecificOrigins)
+    .AddApplication()
+    .AddInfrastructure(ConnectionString);
+
+
 builder.Services.AddScoped<IInvestorService, InvestorService>();
 
 builder.Services.AddHealthChecks()
@@ -33,10 +49,6 @@ builder.Services.AddHealthChecks()
         () => HealthCheckResult.Healthy("A healthy result."))
     .AddDbContextCheck<AppllicationDbContext>("Database");
 
-builder.Services.AddDbContext<AppllicationDbContext>(options =>
-    options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection")
-    ));
 
 
 builder.Services.AddHealthChecks();
@@ -57,19 +69,7 @@ builder.Services.AddApiVersioning(options =>
     options.SubstituteApiVersionInUrl = true;
 });
 
-var MyAllowSpecificOrigins = "_myAllowSpecificOrigins";
 
-
-
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy(name: MyAllowSpecificOrigins,
-                      policy =>
-                      {
-                          policy.WithOrigins("http://example.com",
-                                              "http://www.contoso.com");
-                      });
-});
 
 var app = builder.Build();
 

@@ -9,7 +9,6 @@
   <ItemGroup>
     <Folder Include="Investors\" />
     <Folder Include="Market\" />
-    <Folder Include="Orders\" />
     <Folder Include="Portfolio\" />
     <Folder Include="Wallet\" />
     <Folder Include="Persistence\Migrations\" />
@@ -21,6 +20,7 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.12" />
 	  <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="10.0.12" />
 	  <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Version="10.0.12" />
 

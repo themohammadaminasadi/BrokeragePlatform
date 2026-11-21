@@ -31,5 +31,20 @@ namespace BrokeragePlatform.Domain.Entities.Wallet
         /// بعد از این عملیات، چه مبلغی رزرو بود؟
         /// </summary>
         public decimal ReservedBalanceAfter { get;private set; }
+
+        public WalletTransaction(Guid walletId, decimal amount, WalletTransactionType type
+            ,decimal balanceAfter,decimal reserveBalanceAfter)
+        {
+            if (amount <= 0)
+                throw new ArgumentException("مبلغ تراکنش باید بزرگتر از صفر باشد.", nameof(amount));
+
+            Id = Guid.NewGuid();
+            WalletId = walletId;
+            Amount = amount;
+            Type = type;
+            CreatedAt = DateTime.UtcNow;
+            BalanceAfter = balanceAfter;
+            ReservedBalanceAfter = reserveBalanceAfter;
+        }
     }
 }

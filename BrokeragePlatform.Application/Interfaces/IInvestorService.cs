@@ -18,5 +18,10 @@ namespace BrokeragePlatform.Application.Interfaces
         Task<List<LegalInvestor>> GetAllLegals();
         Task<List<Investor>> GetAll();
         Task<bool> Delete(Guid id);
+
+        Task<bool> ExistsInvestor(Guid id);
+
+        Task<bool> IsActive(Guid id);
+
     }
 }

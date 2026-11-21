@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Text;
 using BrokeragePlatform.Domain.Enums.Symbol;
+using BrokeragePlatform.Domain.Exception.Market;
 
 namespace BrokeragePlatform.Domain.Entities.Market
 {
@@ -35,7 +36,7 @@ namespace BrokeragePlatform.Domain.Entities.Market
         {
             if (string.IsNullOrWhiteSpace(name))
             {
-                throw new Exception("نام نماد نمیتواند خالی باشد");
+                throw new SymbolDomainException("نام نماد نمیتواند خالی باشد");
             }
             Name = name.Trim();
         }
@@ -43,7 +44,7 @@ namespace BrokeragePlatform.Domain.Entities.Market
         {
             if (string.IsNullOrWhiteSpace(code))
             {
-                throw new Exception("کد نماد نمیتواند خالی باشد");
+                throw new SymbolDomainException("کد نماد نمیتواند خالی باشد");
             }
             Code = code.Trim();
         }
@@ -54,7 +55,7 @@ namespace BrokeragePlatform.Domain.Entities.Market
             SetCode(code);
 
             if (marketId <= 0)
-                throw new Exception("شناسه بازار نامعتبر است.");
+                throw new SymbolDomainException("شناسه بازار نامعتبر است.");
 
             MarketId = marketId;
             
@@ -86,10 +87,10 @@ namespace BrokeragePlatform.Domain.Entities.Market
         public void AddPriceThreshold(decimal fromPrice , decimal toPrice)
         {
             if (fromPrice <= 0)
-                throw new ArgumentException("کمترین قیمت نمیتواند از صفر کوچک تر باشد", nameof(fromPrice));
+                throw new InvalidPriceThresholdException($"کمترین قیمت : {fromPrice} نمیتواند از صفر کوچک تر باشد");
 
             if (toPrice <= 0)
-                throw new ArgumentException("بیشترین قیمت نمیتواند از صفر کوچک تر باشد", nameof(toPrice));
+                throw new InvalidPriceThresholdException($"بیشترین قیمت : {toPrice} نمیتواند از صفر کوچک تر باشد");
 
             _symbolDetails.Add(new SymbolDetails
             {

@@ -124,5 +124,15 @@ public class InvestorService : IInvestorService
             .OfType<LegalInvestor>()
             .ToListAsync();
     }
+
+    public async Task<bool> ExistsInvestor(Guid id)
+    {
+        return await _context.Investors.AnyAsync(x=> x.Id == id);   
+    }
+
+    public async Task<bool> IsActive(Guid id)
+    {
+        return await _context.Investors.AnyAsync (x=> x.Id == id && x.IsActive);
+    }
 }
 
