@@ -11,7 +11,8 @@ namespace BrokeragePlatform.Infrastructure.Persistence.Configurations
     {
         public void Configure(EntityTypeBuilder<Wallet> builder)
         {
-            throw new NotImplementedException();
+            builder.ToTable("Wallet");
+            
         }
     }
 }

@@ -33,9 +33,9 @@ namespace BrokeragePlatform.MarketSimulator.Domain.Entities
         public MarketSessionStatus Status { get; set; }
         public Market Market { get; set; }
         internal MarketSession(
-       DateOnly tradingDate,
-       TimeOnly startTime,
-       TimeOnly endTime)
+        DateOnly tradingDate,
+        TimeOnly startTime,
+        TimeOnly endTime)
         {
             if (endTime <= startTime)
                 throw new DomainException(
@@ -47,6 +47,26 @@ namespace BrokeragePlatform.MarketSimulator.Domain.Entities
 
             Status = MarketSessionStatus.Scheduled;
             CreatedAt = DateTime.UtcNow;
+        }
+
+
+
+        internal void Close(DateOnly date)
+        {
+            if (Status != MarketSessionStatus.Open)
+                throw new DomainException("فقط جلسهٔ باز قابل بستن است");
+
+            Status = MarketSessionStatus.Closed;
+        }
+
+        internal void Cancelled(DateOnly day)
+        {
+            Status = MarketSessionStatus.Cancelled;
+        }
+
+        internal void Suspended(DateOnly day)
+        {
+            Status = MarketSessionStatus.Suspended;
         }
     }
 }

@@ -1,5 +1,5 @@
 ﻿using BrokeragePlatform.Application.Interfaces.Order;
-using BrokeragePlatform.Domain.Entities.Orders;
+//using BrokeragePlatform.Domain.Entities.Orders;
 using BrokeragePlatform.Infrastructure.Persistence.Contexts;
 using System;
 using System.Collections.Generic;
@@ -7,7 +7,7 @@ using System.Text;
 
 namespace BrokeragePlatform.Infrastructure.Services
 {
-    public class OrderService : IOrderService
+    public class OrderService //: IOrderService
     {
         private AppllicationDbContext _context;
 
@@ -16,31 +16,31 @@ namespace BrokeragePlatform.Infrastructure.Services
             _context = context;
         }
 
-        public async Task<Guid> Add(Order item)
-        {
-            var Order = new Order(item.InvestorId,item.SymbolId,item.Side,
-                item.Quantity,item.Price);
+        //public async Task<Guid> Add(Order item)
+        //{
+        //    var Order = new Order(item.InvestorId,item.SymbolId,item.Side,
+        //        item.Quantity,item.Price);
 
-            _context.Orders.Add(Order);
+        //    _context.Orders.Add(Order);
 
-            var Result = await _context.SaveChangesAsync();  
+        //    var Result = await _context.SaveChangesAsync();  
 
-            return Order.Id;
-        }
+        //    return Order.Id;
+        //}
 
-        public Task<bool> Delete(Guid id)
-        {
-            throw new NotImplementedException();
-        }
+        //public Task<bool> Delete(Guid id)
+        //{
+        //    throw new NotImplementedException();
+        //}
 
-        public Task<List<Order>> GetAllAsync()
-        {
-            throw new NotImplementedException();
-        }
+        //public Task<List<Order>> GetAllAsync()
+        //{
+        //    throw new NotImplementedException();
+        //}
 
-        public Task<Order?> GetAsync(Guid id)
-        {
-            throw new NotImplementedException();
-        }
+        //public Task<Order?> GetAsync(Guid id)
+        //{
+        //    throw new NotImplementedException();
+        //}
     }
 }

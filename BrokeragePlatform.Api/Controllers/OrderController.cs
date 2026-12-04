@@ -153,7 +153,7 @@ namespace BrokeragePlatform.Api.Controllers
             //Portfolio.BuyAsset(orderRequest.SymbolId, orderRequest.Quantity);
 
 
-            //return Wrappers.Result.Create<Guid>(Result).ToActionResult();
+            //return Wrappers.Result.Create<Guid>(Result).ToActionResult(); 
 
             return Problem(
                    statusCode: StatusCodes.Status410Gone,

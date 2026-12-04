@@ -3,6 +3,7 @@ using BrokeragePlatform.MarketSimulator.Domain.Shared.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.IO.Pipes;
+using System.Net.NetworkInformation;
 using System.Text;
 using System.Transactions;
 
@@ -23,7 +24,6 @@ public class Market
 
     public DateTime CreatedAt { get; private set; }
 
-
     private readonly List<MarketSession> _marketSessions = new();
     public IReadOnlyCollection<MarketSession> MarketSessions =>
         _marketSessions.AsReadOnly();
@@ -34,6 +34,56 @@ public class Market
 
     private void DeActive() => this.IsActive = false;
 
+
+    public Market(int id , string name)
+    {
+        Id = id;
+        Name = name;
+        IsActive = true;
+        CreatedAt = DateTime.Now;
+    }
+
+    public static MarketSession OpenMarket(DateOnly tradingDate,
+       TimeOnly startTime,
+       TimeOnly endTime)
+    {
+        MarketSession marketSession = new MarketSession(tradingDate, startTime, endTime);
+        marketSession.Status = MarketSessionStatus.Open;
+        return marketSession;
+    }
+
+    public MarketSession GetMarketSession(DateOnly date)
+    {
+        return _marketSessions.FirstOrDefault(x => x.TradingDate == date) ??
+            throw new System.Exception("روز مورد نظر برای معامله یافت نشد");
+        //Should Be Check IsActive Holidy ??? 
+    }
+
+    public void CloseMarket(DateOnly day)
+    {
+        var marketSession = GetMarketSession(day);
+        marketSession.Close(day);
+    }
+
+    public void CancelledMarket(DateOnly day)
+    {
+        var marketSession = GetMarketSession(day);
+        marketSession.Cancelled(day);
+    }
+
+    public void Suspended(DateOnly day)
+    {
+        var marketSession = GetMarketSession(day);
+
+        marketSession.Suspended(day);
+
+    }
+
+    
+    public MarketSession GetSession(int sessionId)
+    {
+        return _marketSessions.FirstOrDefault(x => x.Id == sessionId);  
+    }
 
     public MarketSession CreateMarketSession(
         DateOnly tradingDate,
@@ -63,6 +113,16 @@ public class Market
         return session;
     }
 
+    public void OpenMarket(DateOnly date,TimeOnly openTime)
+    {
+       var MarketSession= _marketSessions.FirstOrDefault(x => x.TradingDate == date);
+
+        if (MarketSession.Status != MarketSessionStatus.Scheduled)
+            throw new DomainException("این جلسه را نمیتوان باز کرد");
+
+        MarketSession.Status = MarketSessionStatus.Open;
+        MarketSession.Opend = openTime;
+    }
 
     public static Market CreateMarket(string code , string name , bool isActive = true)
     {

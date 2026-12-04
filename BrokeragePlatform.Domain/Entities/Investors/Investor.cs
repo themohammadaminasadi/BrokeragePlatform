@@ -12,9 +12,9 @@ namespace BrokeragePlatform.Domain.Entities.Investors
 
         public DateTime CreatedAt { get;private set; }
 
-        public IndividualInvestor? individualProfile { get;private set;}
+        //public IndividualInvestor? individualProfile { get;private set;}
 
-        public LegalInvestor? LegalProfile { get;private set; }
+        //public LegalInvestor? LegalProfile { get;private set; }
 
         protected Investor()
         {
@@ -32,9 +32,8 @@ namespace BrokeragePlatform.Domain.Entities.Investors
                 IsActive = true,    
             };
 
-            Investor.LegalProfile = new LegalInvestor(Investor.Id, companyName, nationalIdentifire, registerationNumber);
+            return new LegalInvestor(Investor.Id, companyName, nationalIdentifire, registerationNumber);
 
-            return Investor;
         }
         public static Investor CreateIndividualInvestor(string firstName 
             , string lastName
@@ -48,10 +47,19 @@ namespace BrokeragePlatform.Domain.Entities.Investors
                 InvestorType = InvestorType.Individual
             };            
 
-            Investor.individualProfile = new IndividualInvestor(Investor.Id, firstName , lastName , nationalCode);
+            return new IndividualInvestor(Investor.Id, firstName , lastName , nationalCode);
 
-            return Investor;
+            //return Investor;
         }
+
+        protected Investor(InvestorType investorType)
+        {
+            Id = Guid.NewGuid();
+            CreatedAt = DateTime.Now;
+            InvestorType = investorType;
+            IsActive = true;
+        }
+
         public void Active() => this.IsActive = true;
         public void DeActive() => this.IsActive = false;
     }

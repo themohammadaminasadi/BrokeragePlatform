@@ -33,7 +33,7 @@ namespace BrokeragePlatform.Domain.Entities.Wallet
         public decimal ReservedBalanceAfter { get;private set; }
 
         public WalletTransaction(Guid walletId, decimal amount, WalletTransactionType type
-            ,decimal balanceAfter,decimal reserveBalanceAfter)
+            ,decimal balanceAfter,decimal reservedBalanceAfter)
         {
             if (amount <= 0)
                 throw new ArgumentException("مبلغ تراکنش باید بزرگتر از صفر باشد.", nameof(amount));
@@ -44,7 +44,7 @@ namespace BrokeragePlatform.Domain.Entities.Wallet
             Type = type;
             CreatedAt = DateTime.UtcNow;
             BalanceAfter = balanceAfter;
-            ReservedBalanceAfter = reserveBalanceAfter;
+            ReservedBalanceAfter = reservedBalanceAfter;
         }
     }
 }

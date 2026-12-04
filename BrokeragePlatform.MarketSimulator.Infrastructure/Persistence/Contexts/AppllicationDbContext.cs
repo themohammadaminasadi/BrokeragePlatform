@@ -1,4 +1,5 @@
 ﻿
+using BrokeragePlatform.MarketSimulator.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -13,12 +14,16 @@ namespace BrokeragePlatform.MarketSimulator.Infrastructure.Persistence.Contexts
             
         }
 
-
-
+        public DbSet<MarketTradingSchedule> MarketTradingSchedules { get; set; }
+        public DbSet<Market> Markets { get; set; }
+        public DbSet<MarketSession> MarketSessions { get; set; }
+        public DbSet<Symbol> Symbols { get; set; }
+        public DbSet<SymbolDetails> SymbolDetails { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
         
+
             base.OnModelCreating(modelBuilder);
         }
     }

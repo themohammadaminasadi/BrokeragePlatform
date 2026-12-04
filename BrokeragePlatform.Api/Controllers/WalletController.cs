@@ -37,47 +37,47 @@ namespace BrokeragePlatform.Api.Controllers
 
         }
 
-        public async Task<IActionResult> Reserve(ReserveWalletRequest dto)
-        {
-            var HasBalance = await _walletService.HasBalance(dto.InvestorId, dto.OrderPrice);
+        //public async Task<IActionResult> Reserve(ReserveWalletRequest dto)
+        //{
+        //    var HasBalance = await _walletService.HasBalance(dto.InvestorId, dto.OrderPrice);
 
-            if (!HasBalance)
-                return Wrappers.Result
-                    .Failure<bool>(new Error("Wallet.HasNotBalance", "موجودی کیف پول شما کافی نمی باشد")
-                    , HttpStatusCode.BadRequest)
-                    .ToActionResult();
-
-
-            var availableBalance = await _walletService.AvailableBalance(dto.InvestorId);
-
-            if (availableBalance < dto.OrderPrice)
-            {
-                return Wrappers.Result
-                    .Failure<bool>(new Error("Wallet.HasNotBalance", "موجودی کیف پول شما کافی نمی باشد")
-                    , HttpStatusCode.BadRequest)
-                    .ToActionResult();
-
-            }
+        //    if (!HasBalance)
+        //        return Wrappers.Result
+        //            .Failure<bool>(new Error("Wallet.HasNotBalance", "موجودی کیف پول شما کافی نمی باشد")
+        //            , HttpStatusCode.BadRequest)
+        //            .ToActionResult();
 
 
-            var WalletInvestor = await _walletService.Get(dto.InvestorId);
+        //    var availableBalance = await _walletService.AvailableBalance(dto.InvestorId);
 
-            //Reserve Balance : 
-            var NewReserve = await _walletService.UpdateReserveBalance(dto.InvestorId, dto.OrderPrice);
+        //    if (availableBalance < dto.OrderPrice)
+        //    {
+        //        return Wrappers.Result
+        //            .Failure<bool>(new Error("Wallet.HasNotBalance", "موجودی کیف پول شما کافی نمی باشد")
+        //            , HttpStatusCode.BadRequest)
+        //            .ToActionResult();
 
-
-            if (NewReserve <= 0)
-            {
-                return BadRequest();
-            }
-
-            //Add Wallet Transaction : 
-            WalletInvestor.RegisterTransaction(dto.OrderPrice, Domain.Entities.Wallet.WalletTransactionType.Reserve);
+        //    }
 
 
-            //Response : 
+        //    var WalletInvestor = await _walletService.Get(dto.InvestorId);
+
+        //    //Reserve Balance : 
+        //    var NewReserve = await _walletService.UpdateReserveBalance(dto.InvestorId, dto.OrderPrice);
 
 
-        }
+        //    if (NewReserve <= 0)
+        //    {
+        //        return BadRequest();
+        //    }
+
+        //    //Add Wallet Transaction : 
+        //    WalletInvestor.RegisterTransaction(dto.OrderPrice, Domain.Entities.Wallet.WalletTransactionType.Reserve);
+
+
+        //    //Response : 
+
+
+        //}
     }
 }

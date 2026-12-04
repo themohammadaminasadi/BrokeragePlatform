@@ -1,4 +1,4 @@
-﻿using BrokeragePlatform.Domain.Entities.Orders;
+﻿//using BrokeragePlatform.Domain.Entities.Orders;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -14,7 +14,7 @@ namespace BrokeragePlatform.Domain.Entities.Trading
 
         public Guid OrderId { get; set; }
 
-        public Order Order { get; set; }
+        //public Order Order { get; set; }
 
         public decimal Quantity { get; set; }
         public decimal Price { get; set; }

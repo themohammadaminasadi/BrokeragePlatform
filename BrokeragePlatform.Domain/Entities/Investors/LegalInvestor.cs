@@ -13,13 +13,13 @@ namespace BrokeragePlatform.Domain.Entities.Investors
 
         public string? RegisterationNumber { get; private set; }
 
-        public Investor Investor { get; set; }
         private LegalInvestor()
         {
 
         }
         internal LegalInvestor(Guid investorId,string companyName , string nationalIdentifire , string registerationNumber)
         {
+
             SetCompanyName(companyName);
             SetNationalIdentifier(nationalIdentifire);
             this.RegisterationNumber = string.IsNullOrWhiteSpace(registerationNumber) ? null : registerationNumber.Trim();
@@ -45,11 +45,19 @@ namespace BrokeragePlatform.Domain.Entities.Investors
             NationalIdentifier = nationalIdentifier;    
         }
 
-        public void LegalProfile(string companyName, string nationalIdentifier , string registerationNumber)
+        internal LegalInvestor(
+    string companyName,
+    string nationalIdentifier,
+    string registrationNumber)
+    : base(InvestorType.LegalEntity)
         {
             SetCompanyName(companyName);
             SetNationalIdentifier(nationalIdentifier);
-            this.RegisterationNumber = string.IsNullOrWhiteSpace(registerationNumber) ? null : registerationNumber.Trim();
+
+            RegisterationNumber =
+                string.IsNullOrWhiteSpace(registrationNumber)
+                    ? null
+                    : registrationNumber.Trim();
         }
     }
 }

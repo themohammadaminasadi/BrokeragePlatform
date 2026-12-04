@@ -51,12 +51,15 @@ namespace BrokeragePlatform.Domain.Entities.Investors
             }
             this.NationalCode = nationalCode;
         }
-        public void Add(string firstName, string lastName, string nationalcode)
+        internal IndividualInvestor(
+    string firstName,
+    string lastName,
+    string nationalCode)
+    : base(InvestorType.Individual)
         {
-
             SetFirstName(firstName);
             SetLastName(lastName);
-            SetNationalCode(nationalcode);
+            SetNationalCode(nationalCode);
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BrokeragePlatform.MarketSimulator.Application.Dtos.External;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -6,6 +7,6 @@ namespace BrokeragePlatform.MarketSimulator.Application.Interfaces.ExternalServi
 {
     public interface ICalendarApiClient
     {
-        public Task<string> GetYearCalenderAsync(int year);
+        public Task<CalendarYearResponse> GetYearCalenderAsync(int year);
     }
 }

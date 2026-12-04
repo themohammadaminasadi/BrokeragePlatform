@@ -1,0 +1,67 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace BrokeragePlatform.MarketSimulator.Domain.Entities
+{
+    /// <summary>
+    /// پیدا کردن سفارش‌های قابل تطبیق 
+    /// </summary>
+    public class MatchingEngine
+    {
+        private readonly OrderBook _orderBook;
+
+        public MatchingEngine(OrderBook orderBook)
+        {
+            _orderBook = orderBook;
+        }
+
+
+        public void Match()
+        {
+            while (true)
+            {
+                // 1. دریافت بهترین سفارش خرید و فروش
+                var bestBuyOrder = _orderBook.GetBestBuyOrder();
+                var bestSellOrder = _orderBook.GetBestSellOrder();
+
+                // 2. اگر در یکی از سمت‌ها سفارشی وجود نداشت، تطبیق تمام است
+                if (bestBuyOrder == null || bestSellOrder == null)
+                    break;
+
+                // 3. اگر قیمت خرید برای انجام معامله کافی نبود، متوقف شو
+                if (bestBuyOrder.Price < bestSellOrder.Price)
+                    break;
+
+                // 4. محاسبه تعداد قابل معامله
+                var executionQuantity = Math.Min(
+                    bestBuyOrder.RemainingQuantity,
+                    bestSellOrder.RemainingQuantity);
+
+                // 5. قیمت معامله برابر قیمت سفارش خرید است
+                var executionPrice = bestBuyOrder.Price;
+
+                // 6. ثبت مقدار انجام‌شده در هر دو سفارش
+                bestBuyOrder.UpdateFilledQuantity(executionQuantity);
+                bestSellOrder.UpdateFilledQuantity(executionQuantity);
+
+                // 7. حذف سفارش‌هایی که کاملاً انجام شده‌اند
+                if (bestBuyOrder.RemainingQuantity == 0)
+                    _orderBook.RemoveOrder(bestBuyOrder);
+
+                if (bestSellOrder.RemainingQuantity == 0)
+                    _orderBook.RemoveOrder(bestSellOrder);
+
+                // فعلاً executionPrice و executionQuantity را محاسبه کردیم.
+                // در مرحله بعد، آن‌ها را در یک رکورد Trade ذخیره می‌کنیم.
+            }
+
+
+        }
+
+
+        
+
+
+    }
+}

@@ -1,9 +1,12 @@
-﻿using BrokeragePlatform.MarketSimulator.Application.Interfaces.ExternalServices;
+﻿using BrokeragePlatform.MarketSimulator.Application.Dtos.External;
+using BrokeragePlatform.MarketSimulator.Application.Interfaces.ExternalServices;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Net.Http;
 using System.Text;
+using System.Text.Json;
 
 namespace BrokeragePlatform.MarketSimulator.Infrastructure.ExternalServices
 {
@@ -18,15 +21,22 @@ namespace BrokeragePlatform.MarketSimulator.Infrastructure.ExternalServices
             _logger = logger;
         }
 
-        public Task<string> GetYearCalenderAsync(int year)
+        public async Task<CalendarYearResponse> GetYearCalenderAsync(int year)
         {
-            var Url = $"https://api.persian-calendar.ir/api/v1/calendar/get-year/{year}";
+            var url = $"https://api.persian-calendar.ir/api/v1/calendar/get-year/{year}";
 
-            var Response = _httpClient.GetStringAsync(Url) ;
+            var json = await _httpClient.GetStringAsync(url);
+            var calendarResponse = JsonSerializer.Deserialize<CalendarYearResponse>(json);
 
-            _logger.LogInformation($"{Response}");
+            if (calendarResponse?.Data is null)
+                throw new JsonException("پاسخ سرویس تقویم آرایهٔ data ندارد.");
 
-            return Response;
+            _logger.LogInformation(
+                "تقویم سال {Year} با {DayCount} روز دریافت شد.",
+                year,
+                calendarResponse.Data.Count);
+
+            return calendarResponse;
         }
     }
 }

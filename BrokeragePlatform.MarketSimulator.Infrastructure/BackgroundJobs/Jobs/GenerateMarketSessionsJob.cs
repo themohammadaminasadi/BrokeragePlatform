@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using BrokeragePlatform.MarketSimulator.Application.Interfaces;
+using Microsoft.Extensions.Logging;
 using Quartz;
 using System;
 using System.Collections.Generic;
@@ -9,31 +10,20 @@ namespace BrokeragePlatform.MarketSimulator.Infrastructure.BackgroundJobs.Jobs
     public class GenerateMarketSessionsJob : IJob
     {
         private readonly ILogger<GenerateMarketSessionsJob> _logger;
+        private readonly IMarketService _marketService;
         
 
-        public GenerateMarketSessionsJob(ILogger<GenerateMarketSessionsJob> logger)
+        public GenerateMarketSessionsJob(IMarketService marketService ,ILogger<GenerateMarketSessionsJob> logger)
         {
             _logger = logger;
+            _marketService = marketService;
         }
 
-        public ValueTask Execute(IJobExecutionContext context, CancellationToken cancellationToken = default)
+        public async ValueTask Execute(IJobExecutionContext context, CancellationToken cancellationToken = default)
         {
-            _logger.LogInformation(
-            "Generate Market Sessions Job executed at: {Time}",
-            DateTime.Now);
+            //Log in File 
 
-            return ValueTask.CompletedTask;
-
-            var CurrentDayOnly = DateOnly.MinValue;
-
-            //IF Exsist MarketSession For Markets in CurrentDayOnly : Don't Create 
-
-            //Create Market Session For ever Markets 
-
-            //Execute This Job In 8 Am Every Day. 
-
-            //IF Stop Job When Service Start up , background Job Must Be Execute This 
-            //Market Session 
+            await _marketService.GenerateMarketSessionsAsync();
         }
     }
 }

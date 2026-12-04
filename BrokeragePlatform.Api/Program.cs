@@ -99,7 +99,34 @@ if (app.Environment.IsDevelopment())
 }
 
 
-app.MapHealthChecks("/healthz");
+//app.MapHealthChecks("/healthz");
+
+app.MapHealthChecks("/healthz", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
+{
+    ResponseWriter = async (context, report) =>
+    {
+        context.Response.ContentType = "application/json";
+
+        var result = new
+        {
+            status = report.Status.ToString(),
+
+            checks = report.Entries.Select(x => new
+            {
+                name = x.Key,
+                status = x.Value.Status.ToString(),
+                description = x.Value.Description,
+                exception = x.Value.Exception?.Message,
+                duration = x.Value.Duration.TotalMilliseconds
+            })
+        };
+
+        await System.Text.Json.JsonSerializer.SerializeAsync(
+            context.Response.Body,
+            result
+        );
+    }
+});
 
 app.UseCors(MyAllowSpecificOrigins);
 

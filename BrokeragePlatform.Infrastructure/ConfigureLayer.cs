@@ -11,18 +11,8 @@ namespace BrokeragePlatform.Infrastructure
     {
         public static IServiceCollection AddInfrastructure(this IServiceCollection services,string connectionString)
         {
-            bool develop = true;
-
-            if (develop)
-            {
-                services.AddDbContext<AppllicationDbContext>(options =>
-                    options.UseInMemoryDatabase("AppllicationDbContextInMemory"));
-            }
-            else
-            {
-                services.AddDbContext<AppllicationDbContext>(options =>
-                    options.UseSqlServer(connectionString));
-            }
+            services.AddDbContext<AppllicationDbContext>(options =>
+                options.UseSqlServer(connectionString));
 
             return services;
         }

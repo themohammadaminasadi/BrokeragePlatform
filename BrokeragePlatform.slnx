@@ -2,6 +2,9 @@
   <Folder Name="/Docs/">
     <File Path="DomainSpecification.txt" />
   </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Packages.props" />
+  </Folder>
   <Folder Name="/src/" />
   <Folder Name="/src/InvestorService/">
     <Project Path="BrokeragePlatform.Infrastructure/BrokeragePlatform.Infrastructure.csproj" />
@@ -14,9 +17,6 @@
     <Project Path="BrokeragePlatform.Api/BrokeragePlatform.Api.csproj" />
     <Project Path="BrokeragePlatform.AppHost/BrokeragePlatform.AppHost.csproj" />
     <Project Path="BrokeragePlatform.ServiceDefaults/BrokeragePlatform.ServiceDefaults.csproj" />
-  </Folder>
-  <Folder Name="/src/InvestorService/Shared/">
-    <Project Path="BrokeragePlatform.SharedPresentation/BrokeragePlatform.SharedPresentation.csproj" Id="cb43c26a-df00-484e-bb57-a392e5f30556" />
   </Folder>
   <Folder Name="/src/MarketSimulator/">
     <Project Path="BrokeragePlatform.MarketSimulator.Infrastructure/BrokeragePlatform.MarketSimulator.Infrastructure.csproj" Id="b3181749-0e30-4583-b19e-50fbbcc0881f" />
@@ -38,10 +38,10 @@
   <Folder Name="/src/OrderManagementSystem/Presentation/">
     <Project Path="BrokeragePlatform.OMS.Api/BrokeragePlatform.OMS.Api.csproj" />
   </Folder>
-  <Folder Name="/src/OrderManagementSystem/Shared/">
-    <Project Path="BrokeragePlatform.OMS.SharedPresentation/BrokeragePlatform.OMS.SharedPresentation.csproj" Id="bcb55c90-a5ff-4ba8-8f12-8cd2a90a32b2" />
-  </Folder>
+  <Folder Name="/src/OrderManagementSystem/Shared/" />
   <Folder Name="/src/Shared/">
     <Project Path="BrokeragePlatform.MarketSimulator.SharedPresentation/BrokeragePlatform.MarketSimulator.SharedPresentation.csproj" Id="8101ee64-34dc-4eab-afe4-938c92a13828" />
+    <Project Path="BrokeragePlatform.OMS.SharedPresentation/BrokeragePlatform.OMS.SharedPresentation.csproj" Id="bcb55c90-a5ff-4ba8-8f12-8cd2a90a32b2" />
+    <Project Path="BrokeragePlatform.SharedPresentation/BrokeragePlatform.SharedPresentation.csproj" Id="cb43c26a-df00-484e-bb57-a392e5f30556" />
   </Folder>
 </Solution>
