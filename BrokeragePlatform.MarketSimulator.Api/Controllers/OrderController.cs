@@ -1,6 +1,7 @@
 ﻿using BrokeragePlatform.MarketSimulator.Api.Extensions;
 using BrokeragePlatform.MarketSimulator.Application.Interfaces;
 using BrokeragePlatform.MarketSimulator.Application.UseCases.Orders.Commands.CreateOrders;
+using BrokeragePlatform.MarketSimulator.Application.UseCases.Orders.Queries.GetOrder;
 using BrokeragePlatform.MarketSimulator.Domain.Entities;
 using MediatR;
 using Microsoft.AspNetCore.Http;
@@ -35,6 +36,17 @@ namespace BrokeragePlatform.MarketSimulator.Api.Controllers
             }
 
             return Ok();
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Get(GetOrderQuery command)
+        {
+            var Order = await _sender.Send(command);
+            
+            if (Order == null)
+                return BadRequest();
+
+            return Ok(Order);
         }
     }
 }
