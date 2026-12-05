@@ -1,6 +1,8 @@
 ﻿using BrokeragePlatform.MarketSimulator.Api.Extensions;
 using BrokeragePlatform.MarketSimulator.Application.Interfaces;
+using BrokeragePlatform.MarketSimulator.Application.UseCases.Orders.Commands.CreateOrders;
 using BrokeragePlatform.MarketSimulator.Domain.Entities;
+using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
@@ -11,33 +13,20 @@ namespace BrokeragePlatform.MarketSimulator.Api.Controllers
     [ApiController]
     public class OrderController : ControllerBase
     {
+        //Remove : 
         private readonly IOrderService _orderService;
-
-        public OrderController(IOrderService orderService)
+        private readonly ISender _sender;
+        public OrderController(IOrderService orderService,ISender sender)
         {
             _orderService = orderService;
+            _sender = sender;
         }
 
         [HttpPost("Create")]
-        public async Task<IActionResult> Post(int SymbolId, int MarketId, long Price, long Quantity, string NationalCode, int TradingAccountId, OrderSide Side
-            , long FilledQuantity, OrderStatus Status)
+        public async Task<IActionResult> Post(CreateOrderCommand command,CancellationToken ct)
         {
-            var Order = new Application.Dtos.Order.CreateOrderRequest
-            {
-                SymbolId = SymbolId,
-                MarketId = MarketId,
-                Price = Price,
-                Quantity = Quantity,
-                NationalCode = NationalCode,
-                TradingAccountId = TradingAccountId,
-                Side = Side,
-                FilledQuantity = FilledQuantity,
-                CreatedAt = DateTime.UtcNow,
-                Status = Status
-            };
-
-            var Result = await _orderService.Create(Order);
-
+            var Result = await _sender.Send(command,ct);
+            
             if (!Result)
             {
                 return Wrappers.Result

@@ -8,7 +8,7 @@ namespace BrokeragePlatform.MarketSimulator.Application.Interfaces
 {
     public interface IOrderService
     {
-        Task<bool> Create(CreateOrderRequest dto);
+        Task<bool> Create(Order item);
 
         Task<Order> GetAsync(int orderId);
     }

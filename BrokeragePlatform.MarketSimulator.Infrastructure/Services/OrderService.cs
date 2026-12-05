@@ -20,17 +20,18 @@ namespace BrokeragePlatform.MarketSimulator.Infrastructure.Services
             _orderBookService = orderBookService;
         }
 
-        public async Task<bool> Create(CreateOrderRequest dto)
+        public async Task<bool> Create(Order item)
         {
-          var o =  Order.Create(dto.SymbolId,dto.MarketId,dto.Price,dto.Quantity,dto.TradingAccountId,dto.Side);
-          _context.Orders.Add(o);
+          var o =  Order.Create(item.SymbolId,item.MarketId, item.Price, item.Quantity, item.TradingAccountId, item.Side);
           
-          var OrderBook = await _orderBookService.Get(dto.SymbolId, dto.MarketId);  
+            _context.Orders.Add(o);
+          
+          var OrderBook = await _orderBookService.Get(item.SymbolId, item.MarketId);  
 
 
           if (OrderBook is null)
           {
-                OrderBook = new OrderBook(dto.SymbolId, dto.MarketId);  
+                OrderBook = new OrderBook(item.SymbolId, item.MarketId);  
                 await _orderBookService.Create(OrderBook);
           }
 
