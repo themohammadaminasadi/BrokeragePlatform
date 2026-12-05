@@ -16,6 +16,9 @@ namespace BrokeragePlatform.MarketSimulator.Domain.Entities
         /// این صف خرید و فروش برای کدام نماد است ؟ 
         /// </summary>
         public int SymbolId { get;private set; }
+        public int MarketId { get; private set; }
+
+
 
         public IReadOnlyCollection<Order> BuyOrders => _buyOrders;
 
@@ -26,9 +29,14 @@ namespace BrokeragePlatform.MarketSimulator.Domain.Entities
             
         }
 
-        public OrderBook(int symbolId)
+        public OrderBook(int symbolId, int marketId)
         {
+            if (symbolId <= 0)
+                throw new ArgumentException("شناسه ی نماد وجود ندارد");
+            if (marketId <= 0)
+                throw new ArgumentException("شناسه ی بازار وجود ندارد");
             SymbolId = symbolId;
+            MarketId = marketId;
         }
 
         public void AddOrder(Order order)
@@ -39,6 +47,10 @@ namespace BrokeragePlatform.MarketSimulator.Domain.Entities
             if (order.SymbolId != SymbolId)
                 throw new InvalidOperationException(
                     "Order symbol does not match OrderBook symbol.");
+
+            if(order.MarketId != MarketId)
+                throw new InvalidOperationException(
+                    "Order market does not match OrderBook market.");   
 
             if (order.Status != OrderStatus.Open)
                 throw new InvalidOperationException(

@@ -10,6 +10,9 @@ namespace BrokeragePlatform.MarketSimulator.Domain.Entities
     public class MatchingEngine
     {
         private readonly OrderBook _orderBook;
+        private readonly List<Trade> _trades = new();
+
+        public IReadOnlyCollection<Trade> Trades => _trades.AsReadOnly();
 
         public MatchingEngine(OrderBook orderBook)
         {
@@ -21,15 +24,15 @@ namespace BrokeragePlatform.MarketSimulator.Domain.Entities
         {
             while (true)
             {
-                // 1. دریافت بهترین سفارش خرید و فروش
+                
                 var bestBuyOrder = _orderBook.GetBestBuyOrder();
                 var bestSellOrder = _orderBook.GetBestSellOrder();
 
-                // 2. اگر در یکی از سمت‌ها سفارشی وجود نداشت، تطبیق تمام است
+                
                 if (bestBuyOrder == null || bestSellOrder == null)
                     break;
 
-                // 3. اگر قیمت خرید برای انجام معامله کافی نبود، متوقف شو
+                // 3. اگر قیمت خرید برای انجام معامله کافی نبود
                 if (bestBuyOrder.Price < bestSellOrder.Price)
                     break;
 
@@ -45,6 +48,16 @@ namespace BrokeragePlatform.MarketSimulator.Domain.Entities
                 bestBuyOrder.UpdateFilledQuantity(executionQuantity);
                 bestSellOrder.UpdateFilledQuantity(executionQuantity);
 
+
+                var trade = Trade.Create(
+                 bestBuyOrder,
+                 bestSellOrder,
+                 executionPrice,
+                 executionQuantity);
+
+                // 8. اضافه کردن معامله به لیست معاملات
+                _trades.Add(trade);
+
                 // 7. حذف سفارش‌هایی که کاملاً انجام شده‌اند
                 if (bestBuyOrder.RemainingQuantity == 0)
                     _orderBook.RemoveOrder(bestBuyOrder);
@@ -52,8 +65,6 @@ namespace BrokeragePlatform.MarketSimulator.Domain.Entities
                 if (bestSellOrder.RemainingQuantity == 0)
                     _orderBook.RemoveOrder(bestSellOrder);
 
-                // فعلاً executionPrice و executionQuantity را محاسبه کردیم.
-                // در مرحله بعد، آن‌ها را در یک رکورد Trade ذخیره می‌کنیم.
             }
 
 

@@ -19,6 +19,11 @@ namespace BrokeragePlatform.MarketSimulator.Infrastructure.Persistence.Contexts
         public DbSet<MarketSession> MarketSessions { get; set; }
         public DbSet<Symbol> Symbols { get; set; }
         public DbSet<SymbolDetails> SymbolDetails { get; set; }
+        public DbSet<Order> Orders { get; set; }
+        public DbSet<MatchingEngine> MatchingEngines { get; set; }
+        public DbSet<OrderBook> OrderBooks { get; set; }
+        public DbSet<Trade> Trades { get; set; }
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
