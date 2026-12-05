@@ -31,19 +31,13 @@ namespace BrokeragePlatform.MarketSimulator.Domain.Entities
         }
 
 
-        private Trade(
-            int symbolId,
-            int marketId,
-            int buyOrderId,
-            int sellOrderId,
-            long executionPrice,
-            long executionQuantity)
+        private Trade(int symbolId,int marketId,int buyOrderId,int sellOrderId,long executionPrice,long executionQuantity)
         {
             if (executionPrice <= 0)
-                throw new ArgumentException("Execution price must be greater than zero.");
+                throw new ArgumentException("قیمت اجرا باید بزرگتر از صفر باشد.");
 
             if (executionQuantity <= 0)
-                throw new ArgumentException("Execution quantity must be greater than zero.");
+                throw new ArgumentException("تعداد اجرا باید بزرگتر از صفر باشد.");
 
             SymbolId = symbolId;
             MarketId = marketId;
@@ -68,14 +62,14 @@ namespace BrokeragePlatform.MarketSimulator.Domain.Entities
                 throw new ArgumentNullException(nameof(sellOrder));
 
             if (buyOrder.Side != OrderSide.Buy)
-                throw new InvalidOperationException("First order must be a buy order.");
+                throw new InvalidOperationException("side سفارش خرید باید Buy باشد.");
 
             if (sellOrder.Side != OrderSide.Sell)
-                throw new InvalidOperationException("Second order must be a sell order.");
+                throw new InvalidOperationException("side سفارش فروش باید Sell باشد.");
 
             if (buyOrder.SymbolId != sellOrder.SymbolId ||
                 buyOrder.MarketId != sellOrder.MarketId)
-                throw new InvalidOperationException("Orders must belong to the same symbol and market.");
+                throw new InvalidOperationException("نماد سفارش خرید و فروش باید یکسان باشد.");
 
             return new Trade(
                 buyOrder.SymbolId,

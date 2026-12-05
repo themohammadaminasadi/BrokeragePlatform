@@ -46,15 +46,15 @@ namespace BrokeragePlatform.MarketSimulator.Domain.Entities
 
             if (order.SymbolId != SymbolId)
                 throw new InvalidOperationException(
-                    "Order symbol does not match OrderBook symbol.");
+                    "نماد سفارش با نماد OrderBook مطابقت ندارد.");
 
             if(order.MarketId != MarketId)
                 throw new InvalidOperationException(
-                    "Order market does not match OrderBook market.");   
+                    "بازار سفارش با بازار OrderBook مطابقت ندارد.");   
 
             if (order.Status != OrderStatus.Open)
                 throw new InvalidOperationException(
-                    "Only open orders can be added.");
+                    "وضعیت سفارش باید Open باشد.");
 
             if (order.Side == OrderSide.Buy)
             {
