@@ -32,8 +32,6 @@ namespace BrokeragePlatform.MarketSimulator.Api.Configurations
                 // Open Market Job
                 var openJobKey = new JobKey("OpenMarketJob");
 
-                options.AddJob<OpenMarketJob>(job =>
-                    job.WithIdentity(openJobKey));
 
                 options.AddJob<OpenMarketJob>(job =>
                     job.WithIdentity(openJobKey)

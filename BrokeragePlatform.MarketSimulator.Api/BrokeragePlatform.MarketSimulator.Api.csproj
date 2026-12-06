@@ -4,6 +4,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>b41fa9f4-ff78-4ade-b34d-0fb354577cb0</UserSecretsId>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
   </PropertyGroup>
 
   <ItemGroup>
@@ -11,6 +13,7 @@
 
 	  <PackageReference Include="Asp.Versioning.Mvc" />
 	  <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" />
+	  <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" />
 	  <PackageReference Include="Swashbuckle.AspNetCore" />
 	  <PackageReference Include="Swashbuckle.AspNetCore.Swagger" />
 	  <PackageReference Include="Microsoft.EntityFrameworkCore.Design" />

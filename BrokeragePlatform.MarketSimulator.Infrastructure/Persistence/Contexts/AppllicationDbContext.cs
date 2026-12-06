@@ -30,6 +30,11 @@ namespace BrokeragePlatform.MarketSimulator.Infrastructure.Persistence.Contexts
         
 
             base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<OrderBook>()
+                .HasKey(x => new { x.MarketId, x.SymbolId });
+
+            modelBuilder.Ignore<MatchingEngine>();
         }
     }
 }

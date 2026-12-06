@@ -124,6 +124,79 @@ namespace BrokeragePlatform.MarketSimulator.Infrastructure.Migrations
                     b.ToTable("MarketTradingSchedules");
                 });
 
+            modelBuilder.Entity("BrokeragePlatform.MarketSimulator.Domain.Entities.Order", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long>("FilledQuantity")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("MarketId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("NationalCode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("OrderBookMarketId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("OrderBookMarketId1")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("OrderBookSymbolId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("OrderBookSymbolId1")
+                        .HasColumnType("int");
+
+                    b.Property<long>("Price")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("Quantity")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Side")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SymbolId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TradingAccountId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrderBookMarketId", "OrderBookSymbolId");
+
+                    b.HasIndex("OrderBookMarketId1", "OrderBookSymbolId1");
+
+                    b.ToTable("Orders");
+                });
+
+            modelBuilder.Entity("BrokeragePlatform.MarketSimulator.Domain.Entities.OrderBook", b =>
+                {
+                    b.Property<int>("MarketId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SymbolId")
+                        .HasColumnType("int");
+
+                    b.HasKey("MarketId", "SymbolId");
+
+                    b.ToTable("OrderBooks");
+                });
+
             modelBuilder.Entity("BrokeragePlatform.MarketSimulator.Domain.Entities.Symbol", b =>
                 {
                     b.Property<int>("Id")
@@ -138,6 +211,9 @@ namespace BrokeragePlatform.MarketSimulator.Infrastructure.Migrations
 
                     b.Property<DateTime>("CreatAt")
                         .HasColumnType("datetime2");
+
+                    b.Property<long>("LastPrice")
+                        .HasColumnType("bigint");
 
                     b.Property<int>("MarketId")
                         .HasColumnType("int");
@@ -194,6 +270,40 @@ namespace BrokeragePlatform.MarketSimulator.Infrastructure.Migrations
                     b.ToTable("SymbolDetails");
                 });
 
+            modelBuilder.Entity("BrokeragePlatform.MarketSimulator.Domain.Entities.Trade", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BuyOrderId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ExecutedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long>("ExecutionPrice")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("ExecutionQuantity")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("MarketId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SellOrderId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SymbolId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Trades");
+                });
+
             modelBuilder.Entity("BrokeragePlatform.MarketSimulator.Domain.Entities.MarketSession", b =>
                 {
                     b.HasOne("BrokeragePlatform.MarketSimulator.Domain.Entities.Market", "Market")
@@ -203,6 +313,17 @@ namespace BrokeragePlatform.MarketSimulator.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Market");
+                });
+
+            modelBuilder.Entity("BrokeragePlatform.MarketSimulator.Domain.Entities.Order", b =>
+                {
+                    b.HasOne("BrokeragePlatform.MarketSimulator.Domain.Entities.OrderBook", null)
+                        .WithMany("BuyOrders")
+                        .HasForeignKey("OrderBookMarketId", "OrderBookSymbolId");
+
+                    b.HasOne("BrokeragePlatform.MarketSimulator.Domain.Entities.OrderBook", null)
+                        .WithMany("SellOrders")
+                        .HasForeignKey("OrderBookMarketId1", "OrderBookSymbolId1");
                 });
 
             modelBuilder.Entity("BrokeragePlatform.MarketSimulator.Domain.Entities.Symbol", b =>
@@ -230,6 +351,13 @@ namespace BrokeragePlatform.MarketSimulator.Infrastructure.Migrations
             modelBuilder.Entity("BrokeragePlatform.MarketSimulator.Domain.Entities.Market", b =>
                 {
                     b.Navigation("MarketSessions");
+                });
+
+            modelBuilder.Entity("BrokeragePlatform.MarketSimulator.Domain.Entities.OrderBook", b =>
+                {
+                    b.Navigation("BuyOrders");
+
+                    b.Navigation("SellOrders");
                 });
 
             modelBuilder.Entity("BrokeragePlatform.MarketSimulator.Domain.Entities.Symbol", b =>
