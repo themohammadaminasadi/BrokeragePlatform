@@ -1,5 +1,6 @@
-
 using BrokeragePlatform.MarketSimulator.Api.Configurations;
+using BrokeragePlatform.MarketSimulator.Api.Hubs;
+using BrokeragePlatform.MarketSimulator.Api.SignalR;
 using BrokeragePlatform.MarketSimulator.Application.Interfaces;
 using BrokeragePlatform.MarketSimulator.Application.Interfaces.ExternalServices;
 using BrokeragePlatform.MarketSimulator.Application.Interfaces.ExternalServices.ExternalServices;
@@ -42,12 +43,18 @@ builder.Services.AddScoped<MarketJobScheduler>();
 
 builder.Services.AddQuartzConfiguration();
 
+builder.Services.AddSignalR();
 
+builder.Services.AddScoped<
+    IMarketDataPublisher,
+    MarketDataPublisher>();
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 //builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+app.MapHub<MarketHub>("/hubs/market");
 
 app.MapDefaultEndpoints();
 

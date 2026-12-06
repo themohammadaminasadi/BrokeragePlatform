@@ -6,6 +6,9 @@
     <File Path="Directory.Packages.props" />
   </Folder>
   <Folder Name="/src/" />
+  <Folder Name="/src/Contracts/">
+    <Project Path="BrokeragePlatform.Contracts/BrokeragePlatform.Contracts.csproj" Id="b9f01964-7803-4a5d-a775-56092e01906c" />
+  </Folder>
   <Folder Name="/src/InvestorService/">
     <Project Path="BrokeragePlatform.Infrastructure/BrokeragePlatform.Infrastructure.csproj" />
   </Folder>
@@ -13,6 +16,7 @@
     <Project Path="BrokeragePlatform.Application/BrokeragePlatform.Application.csproj" />
     <Project Path="BrokeragePlatform.Domain/BrokeragePlatform.Domain.csproj" />
   </Folder>
+  <Folder Name="/src/InvestorService/NewFolder1/" />
   <Folder Name="/src/InvestorService/Presentation/">
     <Project Path="BrokeragePlatform.Api/BrokeragePlatform.Api.csproj" />
     <Project Path="BrokeragePlatform.AppHost/BrokeragePlatform.AppHost.csproj" />

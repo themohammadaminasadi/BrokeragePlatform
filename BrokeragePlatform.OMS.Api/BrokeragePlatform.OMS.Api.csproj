@@ -16,6 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\BrokeragePlatform.Contracts\BrokeragePlatform.Contracts.csproj" />
     <ProjectReference Include="..\BrokeragePlatform.OMS.Application\BrokeragePlatform.OMS.Application.csproj" />
     <ProjectReference Include="..\BrokeragePlatform.ServiceDefaults\BrokeragePlatform.ServiceDefaults.csproj" />
   </ItemGroup>

@@ -3,6 +3,7 @@ using Asp.Versioning.ApiExplorer;
 using BrokeragePlatform.Api;
 using BrokeragePlatform.Api.Extensions;
 using BrokeragePlatform.Api.HealthChecks;
+using BrokeragePlatform.Api.SignalR;
 using BrokeragePlatform.Application;
 using BrokeragePlatform.Application.Interfaces;
 using BrokeragePlatform.Infrastructure;
@@ -69,7 +70,7 @@ builder.Services.AddApiVersioning(options =>
     options.SubstituteApiVersionInUrl = true;
 });
 
-
+builder.Services.AddHostedService<MarketHubConnection>();
 
 var app = builder.Build();
 

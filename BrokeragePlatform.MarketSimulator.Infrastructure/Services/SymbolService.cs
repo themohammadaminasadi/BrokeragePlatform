@@ -1,4 +1,5 @@
-﻿using BrokeragePlatform.MarketSimulator.Application.Dtos.External;
+﻿using BrokeragePlatform.Contracts.MarketData;
+using BrokeragePlatform.MarketSimulator.Application.Dtos.External;
 using BrokeragePlatform.MarketSimulator.Application.Dtos.Market;
 using BrokeragePlatform.MarketSimulator.Application.Interfaces;
 using BrokeragePlatform.MarketSimulator.Domain.Entities;
@@ -139,6 +140,23 @@ namespace BrokeragePlatform.MarketSimulator.Infrastructure.Services
                 symbol.UpdatePrice(newPrice);
             }
             await _context.SaveChangesAsync(); 
+        }
+
+        public async Task<List<SymbolDto>> GetAllAsync()
+        {
+            return await _context.Symbols
+            .Select(symbol => new SymbolDto
+            {
+                Id = symbol.Id,
+                Name = symbol.Name,
+                Code = symbol.Code,
+                LastPrice = symbol.LastPrice,
+                MarketId = symbol.MarketId,
+                SymbolCompanyName = symbol.SymbolCompanyName,
+                Status = symbol.Status,
+                CreatAt = symbol.CreatAt
+            })
+            .ToListAsync();
         }
     }
     }
