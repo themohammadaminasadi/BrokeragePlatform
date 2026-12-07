@@ -12,13 +12,19 @@
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
 	  <PackageReference Include="Asp.Versioning.Mvc" />
 	  <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" />
+	  <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+	    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+	    <PrivateAssets>all</PrivateAssets>
+	  </PackageReference>
 	  <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" />
   </ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\BrokeragePlatform.Contracts\BrokeragePlatform.Contracts.csproj" />
-    <ProjectReference Include="..\BrokeragePlatform.OMS.Application\BrokeragePlatform.OMS.Application.csproj" />
-    <ProjectReference Include="..\BrokeragePlatform.ServiceDefaults\BrokeragePlatform.ServiceDefaults.csproj" />
-  </ItemGroup>
+ <ItemGroup>
+  <ProjectReference Include="..\BrokeragePlatform.Contracts\BrokeragePlatform.Contracts.csproj" />
+  <ProjectReference Include="..\BrokeragePlatform.OMS.Application\BrokeragePlatform.OMS.Application.csproj" />
+  <ProjectReference Include="..\BrokeragePlatform.OMS.Infrastructure\BrokeragePlatform.OMS.Infrastructure.csproj" />
+  <ProjectReference Include="..\BrokeragePlatform.ServiceDefaults\BrokeragePlatform.ServiceDefaults.csproj" />
+</ItemGroup>
+
 
 </Project>

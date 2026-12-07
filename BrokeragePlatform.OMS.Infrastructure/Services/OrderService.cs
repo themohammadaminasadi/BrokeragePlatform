@@ -1,15 +1,16 @@
 ﻿
 using BrokeragePlatform.Domain.ValueObjects;
-using BrokeragePlatform.Infrastructure.Persistence.Contexts;
 using BrokeragePlatform.OMS.Application.Dtos.Order;
 using BrokeragePlatform.OMS.Application.Interfaces;
 using BrokeragePlatform.OMS.Domain.Entities.Orders;
 using BrokeragePlatform.OMS.Domain.ValueObjects;
+using BrokeragePlatform.OMS.Infrastructure.Persistence.Contexts;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace BrokeragePlatform.Infrastructure.Services
+namespace BrokeragePlatform.OMS.Infrastructure.Services
 {
     public class OrderService : IOrderService
     {
@@ -53,9 +54,9 @@ namespace BrokeragePlatform.Infrastructure.Services
             throw new NotImplementedException();
         }
 
-        public Task<List<Order>> GetAllAsync()
+        public async Task<List<Order>> GetAllAsync()
         {
-            throw new NotImplementedException();
+            return await _context.Orders.AsNoTracking().ToListAsync();
         }
 
         public Task<Order?> GetAsync(Guid id)

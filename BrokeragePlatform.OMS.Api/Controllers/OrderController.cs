@@ -13,7 +13,7 @@ using BrokeragePlatform.OMS.Application.dto.orders;
 namespace BrokeragePlatform.OMS.Api.Controllers;
 [ApiController]
 [ApiVersion(1)]
-[Route("v{v: apiVersion}/api/[controller]")]
+[Route("v{v:apiVersion}/api/[controller]")]
 public class OrderController : ControllerBase
 {
     private IInvestorApiClient _investorApiClient;
@@ -107,5 +107,13 @@ public class OrderController : ControllerBase
         //IF Exception in Order We should be Cancle Reserve For User .  
 
         return Wrappers.Result.Create<Guid>(Result).ToActionResult();
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> GetAll()
+    {
+        var orders = await _orderService.GetAllAsync();
+
+        return Ok(orders);
     }
 }

@@ -49,7 +49,7 @@ namespace BrokeragePlatform.OMS.Domain.Entities.Orders
         /// دلیل رد شدن سفارش
         /// </summary>
         public string? RejectionReason { get; private set; }
-        public List<OrderExecution?> OrderExecutions { get; private set; } = new List<OrderExecution?>();
+        public List<OrderExecution> OrderExecutions { get; private set; } = new List<OrderExecution?>();
         private readonly List<OrderHistory> _histories = new();
         public IReadOnlyCollection<OrderHistory> Histories =>
             _histories.AsReadOnly();

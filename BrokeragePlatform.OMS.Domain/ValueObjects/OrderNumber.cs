@@ -17,6 +17,14 @@ namespace BrokeragePlatform.OMS.Domain.ValueObjects
 
         public static implicit operator string(OrderNumber email) => email.Value;
 
+        public static OrderNumber CreateFromValue(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException("شماره سفارش معتبر نیست");
+
+            return new OrderNumber(value);
+        }
+
 
     }
 }

@@ -3,6 +3,8 @@
     <File Path="DomainSpecification.txt" />
   </Folder>
   <Folder Name="/Solution Items/">
+    <File Path=".env" />
+    <File Path="compose.yaml" />
     <File Path="Directory.Packages.props" />
   </Folder>
   <Folder Name="/src/" />

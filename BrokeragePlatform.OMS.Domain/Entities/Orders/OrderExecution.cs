@@ -10,11 +10,13 @@ namespace BrokeragePlatform.OMS.Domain.Entities.Orders
     /// </summary>
     public class OrderExecution
     {
+        public Guid Id { get; private set; }
+
         public decimal Quantity { get; private set; }
         public decimal Price { get; private set; }
 
         public DateTime ExecutionAt { get; }
 
-        public Order Order { get; set; }
+        public Order? Order { get; set; }
     }
 }

@@ -1,0 +1,121 @@
+
+name: brokerage-platform
+
+services:
+
+  investor-db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+ 
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${INVESTOR_SA_PASSWORD}"
+    ports:
+      - "1434:1433"
+    volumes:
+      - investor-data:/var/opt/mssql
+    networks:
+      - brokerage-network
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -C -Q "SELECT 1" || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  oms-db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+   
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${SA_PASSWORD}"
+    ports:
+      - "1435:1433"
+    volumes:
+      - oms-data:/var/opt/mssql
+    networks:
+      - brokerage-network
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -C -Q "SELECT 1" || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  market-db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+   
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${SA_PASSWORD}"
+    ports:
+      - "1436:1433"
+    volumes:
+      - market-data:/var/opt/mssql
+    networks:
+      - brokerage-network
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -C -Q "SELECT 1" || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  investor-api:
+    image: mohammadaminasadi1379/brokerage-investor-api:v7
+    
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_URLS: "http://+:8080"
+      ConnectionStrings__DefaultConnection: "Server=investor-db,1433;Database=BrokeragePlatform;User Id=sa;Password=${INVESTOR_SA_PASSWORD};TrustServerCertificate=True;Encrypt=True"
+    depends_on:
+      investor-db:
+        condition: service_healthy
+    networks:
+      - brokerage-network
+
+  oms-api:
+    image: mohammadaminasadi1379/brokerage-oms-api:v11
+   
+    ports:
+      - "8082:8080"
+    environment:
+      ASPNETCORE_URLS: "http://+:8080"
+      ConnectionStrings__DefaultConnection: "Server=oms-db,1433;Database=BrokerageOMS;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True;Encrypt=True"
+    depends_on:
+      oms-db:
+        condition: service_healthy
+    networks:
+      - brokerage-network
+
+  market-api:
+    image: mohammadaminasadi1379/brokerage-market-simulator-api:v2
+  
+    ports:
+      - "8083:8080"
+    environment:
+      ASPNETCORE_URLS: "http://+:8080"
+      ConnectionStrings__DefaultConnection: "Server=market-db,1433;Database=BrokeragePlatform.MarketSimulator;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True;Encrypt=True"
+    depends_on:
+      market-db:
+        condition: service_healthy
+    networks:
+      - brokerage-network
+
+volumes:
+  investor-data:
+    external: true
+  oms-data:
+    external: true
+  market-data:
+    external: true
+
+networks:
+  brokerage-network:
+    external: true
