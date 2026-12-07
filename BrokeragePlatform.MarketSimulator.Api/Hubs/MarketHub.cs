@@ -19,7 +19,7 @@ namespace BrokeragePlatform.MarketSimulator.Api.Hubs
 
             await base.OnConnectedAsync();
 
-            await _publisher.PublishSymbolsSnapshotAsync();
+            await _publisher.PublishSymbolsSnapshotAsync(Context.ConnectionId);
 
         }
 

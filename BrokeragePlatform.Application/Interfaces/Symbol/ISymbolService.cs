@@ -1,5 +1,6 @@
 ﻿using BrokeragePlatform.Application.Contract;
 using BrokeragePlatform.Application.Dtos.Symbols;
+using BrokeragePlatform.Contracts.MarketData;
 using BrokeragePlatform.Domain.Entities.Market;
 using System;
 using System.Collections.Generic;
@@ -15,6 +16,10 @@ namespace BrokeragePlatform.Application.Interfaces.Symbol
         Task<List<BrokeragePlatform.Domain.Entities.Market.Symbol>> GetAllAsync();
         Task<bool> Delete(int id);
         Task<int> AddSymbol(CreateSymbol item);
+
+        Task<int> AddRange(List<SymbolDto> item);
+
+        Task<BrokeragePlatform.Domain.Entities.Market.Symbol?> GetSymbolByMarketSimulatorId(int id);
 
         Task<bool> ExistsSymbol(int id);
         Task<bool> ExistsSymbol(string code);

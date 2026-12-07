@@ -147,7 +147,7 @@ public class Market
     
     private void SetCode(string code)
     {
-        if (!string.IsNullOrWhiteSpace(code))
+        if (string.IsNullOrWhiteSpace(code))
         {
             throw new DomainException("کد بازار نمیتواند خالی باشد");
         }
@@ -157,7 +157,7 @@ public class Market
     }
     private void SetName(string name)
     {
-        if (!string.IsNullOrWhiteSpace(name))
+        if (string.IsNullOrWhiteSpace(name))
         {
             throw new DomainException("نام بازار نمیتواند خالی باشد");
         }

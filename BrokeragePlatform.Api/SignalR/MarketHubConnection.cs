@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.SignalR.Client;
+﻿using BrokeragePlatform.Contracts.MarketData;
+using Microsoft.AspNetCore.SignalR.Client;
 
 namespace BrokeragePlatform.Api.SignalR
 {
@@ -8,10 +9,25 @@ namespace BrokeragePlatform.Api.SignalR
 
         public MarketHubConnection()
         {
+            Console.OutputEncoding = System.Text.Encoding.UTF8;
+
             _connection = new HubConnectionBuilder()
                 .WithUrl("https://localhost:7063/hubs/market")
                 .WithAutomaticReconnect()
                 .Build();
+
+            _connection.On<List<SymbolDto>>(
+           "ReceiveSymbolsSnapshot",
+           symbols =>
+           {
+               Console.WriteLine($"Received {symbols.Count} symbols");
+
+               foreach (var symbol in symbols)
+               {
+                   Console.WriteLine(
+                       $"{symbol.Code} - {symbol.Name} - {symbol.LastPrice}");
+               }
+           });
         }
 
         protected override async Task ExecuteAsync(

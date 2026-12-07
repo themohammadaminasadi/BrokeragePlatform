@@ -1,5 +1,4 @@
 ﻿using BrokeragePlatform.MarketSimulator.Application.Interfaces;
-using Microsoft.AspNetCore.SignalR;
 using System;
 using System.Collections.Generic;
 using System.Text;

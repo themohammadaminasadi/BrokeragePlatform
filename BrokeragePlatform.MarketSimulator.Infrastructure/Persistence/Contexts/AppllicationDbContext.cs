@@ -34,6 +34,9 @@ namespace BrokeragePlatform.MarketSimulator.Infrastructure.Persistence.Contexts
             modelBuilder.Entity<OrderBook>()
                 .HasKey(x => new { x.MarketId, x.SymbolId });
 
+            modelBuilder.Entity<Market>().HasIndex(m => m.Code).IsUnique();
+
+
             modelBuilder.Ignore<MatchingEngine>();
         }
     }

@@ -53,7 +53,7 @@ namespace BrokeragePlatform.MarketSimulator.Domain.Entities
             Code = code.Trim();
         }
 
-        private Symbol(string code , string name , int marketId,string status )
+        private Symbol(string code , string name , int marketId,string status,long lastPrice,string companyName)
         {
             SetName(name);
             SetCode(code);
@@ -63,18 +63,21 @@ namespace BrokeragePlatform.MarketSimulator.Domain.Entities
 
             MarketId = marketId;
             Status = status;
+            LastPrice = LastPrice;
             this.CreatAt = DateTime.Now;
+            SymbolCompanyName = companyName;
         }
 
         //Update Price Symbol In BackGroundService
 
         public static Symbol Create(string code, string name, int marketId, string status,
-            string companyName)
+            string companyName,long lastPrice)
         {
-            Symbol symbol = new Symbol(code,name, marketId, status);
+            Symbol symbol = new Symbol(code,name, marketId, status,lastPrice,companyName);
 
             return symbol;
         }
+
 
         public static SymbolDetails CreateDetails(long toPrice , long fromPrice ,int symbolId)
         {

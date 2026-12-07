@@ -23,6 +23,9 @@ namespace BrokeragePlatform.MarketSimulator.Api.SignalR
         {
             var symbols = await _symbolService.GetAllAsync();
 
+            Console.WriteLine($"Total Symbols: {symbols.Count}");
+
+
             await _hubContext.Clients.Client(connectionId)
                 .SendAsync("ReceiveSymbolsSnapshot", symbols);
         }

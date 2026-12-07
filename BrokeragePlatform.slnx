@@ -18,7 +18,6 @@
     <Project Path="BrokeragePlatform.Application/BrokeragePlatform.Application.csproj" />
     <Project Path="BrokeragePlatform.Domain/BrokeragePlatform.Domain.csproj" />
   </Folder>
-  <Folder Name="/src/InvestorService/NewFolder1/" />
   <Folder Name="/src/InvestorService/Presentation/">
     <Project Path="BrokeragePlatform.Api/BrokeragePlatform.Api.csproj" />
     <Project Path="BrokeragePlatform.AppHost/BrokeragePlatform.AppHost.csproj" />

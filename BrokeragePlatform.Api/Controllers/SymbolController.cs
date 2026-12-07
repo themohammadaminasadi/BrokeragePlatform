@@ -27,7 +27,7 @@ namespace BrokeragePlatform.Api.Controllers
         [HttpPost]
         public async Task<IActionResult> Add(AddSymbolRequest model)
         {
-            var symbol = Symbol.Create(model.Name, model.Code, model.MarketId, model.SymbolStatus);
+            var symbol = Symbol.Create(model.Name, model.Code, model.MarketId, model.SymbolStatus,model.MarketSimulatorSymbolId,model.CompanyName,model.lastPrice);
 
             var Result = await _symbolService.Add(symbol);
 

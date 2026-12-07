@@ -31,6 +31,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <ProjectReference Include="..\BrokeragePlatform.Contracts\BrokeragePlatform.Contracts.csproj" />
 	  <ProjectReference Include="..\BrokeragePlatform.MarketSimulator.Application\BrokeragePlatform.MarketSimulator.Application.csproj" />
 	  <ProjectReference Include="..\BrokeragePlatform.MarketSimulator.Domain\BrokeragePlatform.MarketSimulator.Domain.csproj" />
 	  <ProjectReference Include="..\BrokeragePlatform.OMS.Infrastructure\BrokeragePlatform.OMS.Infrastructure.csproj" />

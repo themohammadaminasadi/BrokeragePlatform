@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Globalization;
 using System.Text;
 using BrokeragePlatform.Domain.Enums.Symbol;
 using BrokeragePlatform.Domain.Exception.Market;
@@ -14,6 +15,9 @@ namespace BrokeragePlatform.Domain.Entities.Market
     {
         public int Id { get;private set; }
 
+        public int MarketSimulatorSymbolId { get; private set; }
+
+
         public string Name { get;private set; }
 
         public string Code { get;private set; }
@@ -22,6 +26,10 @@ namespace BrokeragePlatform.Domain.Entities.Market
         public Market Market { get; private set; }
 
         public SymbolStatus SymbolStatus { get;private set; }
+        public string CompanyName { get;private set; }
+        public long LastPrice { get; private set; }
+
+
 
         public DateTime CreatAt { get; private set; }
 
@@ -62,14 +70,34 @@ namespace BrokeragePlatform.Domain.Entities.Market
             this.CreatAt = DateTime.Now;
         }
 
+        private Symbol(string code, string name, int marketId, SymbolStatus symbolStatus,int marketSimulatorSymbolId, string companyName
+            , long lastPrice)
+        {
+            SetName(name);
+            SetCode(code);
+
+            if (marketId <= 0)
+                throw new SymbolDomainException("شناسه بازار نامعتبر است.");
+
+            MarketId = marketId;
+            MarketSimulatorSymbolId = marketSimulatorSymbolId;
+            CompanyName = companyName;
+
+            this.CreatAt = DateTime.Now;
+            LastPrice = lastPrice;
+        }
+
+
         //Update Price Symbol In BackGroundService
 
-        public static Symbol Create(string name, string code, int marketId , SymbolStatus symbolStatus)
+        public static Symbol Create(string name, string code, int marketId , SymbolStatus symbolStatus,
+            int marketSimulatorSymbolId,string companyName,long lastPrice)
         {
-            Symbol symbol = new Symbol(code,name, marketId, symbolStatus);
+            Symbol symbol = new Symbol(code,name, marketId, symbolStatus,marketSimulatorSymbolId,companyName,lastPrice);
 
             return symbol;
         }
+
 
         public static SymbolDetails CreateDetails(decimal toPrice , decimal fromPrice , Symbol symbol)
         {

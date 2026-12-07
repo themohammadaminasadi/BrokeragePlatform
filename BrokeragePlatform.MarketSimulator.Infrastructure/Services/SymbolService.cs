@@ -25,55 +25,109 @@ namespace BrokeragePlatform.MarketSimulator.Infrastructure.Services
         }
         public async Task<bool> Add(List<GetSymbolResponse> items)
         {
-            var markets = items
-                .DistinctBy(x => x.marketid)
+            ArgumentNullException.ThrowIfNull(items);
+
+            static string GetMarketCode(int marketId) =>
+                marketId.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+            var candidates = items
+                .Where(x =>
+                    !string.IsNullOrWhiteSpace(x.instrumentId) &&
+                    !string.IsNullOrWhiteSpace(x.instrumentName) &&
+                    !string.IsNullOrWhiteSpace(x.companyNamePersian) &&
+                    !string.IsNullOrWhiteSpace(x.marketname) &&
+                    x.marketid > 0 &&
+                    x.LastPrice?.Value is not null &&
+                    x.FromPrice > 0 &&
+                    x.ToPrice >= x.FromPrice)
+                .Select(x => new
+                {
+                    Item = x,
+                    SymbolCode = x.instrumentId.Trim(),
+                    MarketCode = GetMarketCode(x.marketid),
+                    LastPrice = x.LastPrice!.Value!.Value
+                })
+                .DistinctBy(x => x.SymbolCode)
                 .ToList();
 
-            var newMarket = markets.Select(x => Market.CreateMarket("", x.marketname, true)).ToList();
+            if (candidates.Count == 0)
+                return false;
 
-             _context.Markets.AddRange(newMarket);
+            await using var transaction = await _context.Database.BeginTransactionAsync();
 
-            await _context.SaveChangesAsync();
+            var symbolCodes = candidates.Select(x => x.SymbolCode).ToList();
 
-            var instrumentIds = items
-               .Select(x => x.instrumentId)
-               .Distinct()
-               .ToList();
+            var existingCodes = await _context.Symbols
+                .Where(s => symbolCodes.Contains(s.Code))
+                .Select(s => s.Code)
+                .ToListAsync();
 
-            foreach (var item in items)
+            var existingCodeSet = existingCodes.ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+            var newItems = candidates
+                .Where(x => !existingCodeSet.Contains(x.SymbolCode))
+                .ToList();
+
+            if (newItems.Count == 0)
+                return false;
+
+            var marketCodes = newItems
+                .Select(x => x.MarketCode)
+                .Distinct()
+                .ToList();
+
+            var marketByCode = await _context.Markets
+                .Where(m => marketCodes.Contains(m.Code))
+                .ToDictionaryAsync(m => m.Code);
+
+            foreach (var row in newItems.DistinctBy(x => x.MarketCode))
             {
-                var symbol =
-                Symbol.Create(item.instrumentName, item.instrumentId, item.marketid,
-                    item.statename, item.companyNamePersian);
+                if (marketByCode.ContainsKey(row.MarketCode))
+                    continue;
 
-                
-                
-                _context.Symbols.Add(symbol);
+                var market = Market.CreateMarket(
+                    code: row.MarketCode,
+                    name: row.Item.marketname,
+                    isActive: true);
 
-                await _context.SaveChangesAsync();
-
-                //Add Symbol Details
-
-                
-
-                _context.Symbols.Add(symbol);
-
-                var details = Symbol.CreateDetails(
-                    item.FromPrice,
-                    item.ToPrice,
-                    symbol.Id
-                );
-
-                _context.SymbolDetails.Add(details);
-
-                
+                _context.Markets.Add(market);
+                marketByCode.Add(row.MarketCode, market);
             }
 
+            // بازارهای جدید باید قبل از ساخت نماد، Id داخلی بگیرند.
             await _context.SaveChangesAsync();
 
-            var result = await _context.SaveChangesAsync();
+            var symbolsWithDetails = newItems
+                .Select(row =>
+                {
+                    var symbol = Symbol.Create(
+                        code: row.SymbolCode,
+                        name: row.Item.instrumentName,
+                        marketId: marketByCode[row.MarketCode].Id,
+                        status: row.Item.statename,
+                        companyName: row.Item.companyNamePersian,
+                        lastPrice: row.LastPrice);
 
-            return result > 0;
+                    return (Symbol: symbol, Item: row.Item);
+                })
+                .ToList();
+
+            _context.Symbols.AddRange(symbolsWithDetails.Select(x => x.Symbol));
+
+            // شناسهٔ نمادها برای ثبت جزئیات لازم است.
+            await _context.SaveChangesAsync();
+
+            var details = symbolsWithDetails.Select(row =>
+                Symbol.CreateDetails(
+                    fromPrice: row.Item.FromPrice,
+                    toPrice: row.Item.ToPrice,
+                    symbolId: row.Symbol.Id));
+
+            _context.SymbolDetails.AddRange(details);
+            await _context.SaveChangesAsync();
+
+            await transaction.CommitAsync();
+            return true;
         }
 
         public async Task GeneratePricesAsync()

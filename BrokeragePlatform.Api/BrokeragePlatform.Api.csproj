@@ -25,6 +25,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BrokeragePlatform.Application\BrokeragePlatform.Application.csproj" />
+    <ProjectReference Include="..\BrokeragePlatform.Contracts\BrokeragePlatform.Contracts.csproj" />
     <ProjectReference Include="..\BrokeragePlatform.Domain\BrokeragePlatform.Domain.csproj" />
     <ProjectReference Include="..\BrokeragePlatform.Infrastructure\BrokeragePlatform.Infrastructure.csproj" />
     <ProjectReference Include="..\BrokeragePlatform.ServiceDefaults\BrokeragePlatform.ServiceDefaults.csproj" />

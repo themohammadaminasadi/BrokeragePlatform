@@ -109,10 +109,17 @@ namespace BrokeragePlatform.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("CompanyName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime>("CreatAt")
                         .HasColumnType("datetime2");
 
                     b.Property<int>("MarketId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MarketSimulatorSymbolId")
                         .HasColumnType("int");
 
                     b.Property<string>("Name")

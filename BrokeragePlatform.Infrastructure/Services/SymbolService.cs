@@ -1,5 +1,6 @@
 ﻿using BrokeragePlatform.Application.Dtos.Symbols;
 using BrokeragePlatform.Application.Interfaces.Symbol;
+using BrokeragePlatform.Contracts.MarketData;
 using BrokeragePlatform.Domain.Entities.Market;
 using BrokeragePlatform.Infrastructure.Persistence.Contexts;
 using Microsoft.EntityFrameworkCore;
@@ -20,7 +21,7 @@ namespace BrokeragePlatform.Infrastructure.Services
         }
         public async Task<int> Add(Symbol item)
         {
-            var symbol = Symbol.Create(item.Name,item.Code,item.MarketId,item.SymbolStatus);
+            var symbol = Symbol.Create(item.Name, item.Code, item.MarketId, item.SymbolStatus, item.MarketSimulatorSymbolId, item.CompanyName,item.LastPrice);
 
             _context.Symbols.Add(symbol);
 
@@ -31,9 +32,30 @@ namespace BrokeragePlatform.Infrastructure.Services
 
         }
 
+        public async Task<List<int>> AddRange(List<SymbolDto> items)
+        {
+            foreach (var item in items)
+            {
+                var NewSymbol = Symbol.Create(
+                    item.Name,
+                    item.Code, item.MarketId,
+                    item.Status,
+                    item.Id,
+                    item.SymbolCompanyName,
+                    item.LastPrice);
+
+                _context.Symbols.Add(NewSymbol);
+            }
+
+
+            var Result = await _context.SaveChangesAsync();
+
+            return Result;
+        }
+
         public async Task<int> AddSymbol(CreateSymbol item)
         {
-            var s = Symbol.Create(item.Name, item.Code, item.MarketId, item.SymbolStatus);
+            var s = Symbol.Create(item.Name, item.Code, item.MarketId, item.SymbolStatus,item.MarketSimulatorSymbolId,item.CompanyName,item.lastPrice);
 
             s.AddPriceThreshold(item.FromPrice, item.ToPrice);
 
@@ -88,6 +110,11 @@ namespace BrokeragePlatform.Infrastructure.Services
         {
             return await _context.Symbols.FirstOrDefaultAsync(x=>x.Code == code)
                 ??throw new Exception("نماد مورد نظر وجود ندارد ");
+        }
+
+        public async Task<Symbol?> GetSymbolByMarketSimulatorId(int id)
+        {
+            return await _context.Symbols.FirstOrDefaultAsync(x=>x.Id==id);
         }
 
         public async Task<bool> IsActive(int id)
