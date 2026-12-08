@@ -12,23 +12,13 @@ namespace BrokeragePlatform.MarketSimulator.Application.UseCases.Market.Command.
     public class CancelMarketCommandHandler : IRequestHandler<CancelMarketCommand, Result>
     {
         private readonly IMarketService _marketService;
-        private readonly IValidator<CancelMarketCommand> _validator;
-        public CancelMarketCommandHandler(IMarketService marketService, IValidator<CancelMarketCommand> validator)
+        
+        public CancelMarketCommandHandler(IMarketService marketService)
         {
             _marketService = marketService;
-            _validator = validator;
         }
         public async Task<Result> Handle(CancelMarketCommand request, CancellationToken cancellationToken)
         {
-            var validationResult = await _validator.ValidateAsync(request, cancellationToken);
-
-            if (!validationResult.IsValid)
-            {
-                var errors = string.Join(", ", validationResult.Errors.Select(e => e.ErrorMessage));
-
-                return Result.Failure(Error.Validation, errors);
-            }
-
             var ResultDatabase =await _marketService.Cancell(request.MarketId, request.Day);
             if (!ResultDatabase)
             {
