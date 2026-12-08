@@ -66,6 +66,10 @@ connectionStrings.config
 *.tar
 *.zip
 *.gz
+*.bak
+*.tar.gz
+
+
 Dockerfile.backup
 
 # =====================
@@ -76,3 +80,10 @@ logs/
 *.e2e/
 npm-debug.log*
 yarn-error.log*
+
+# Temporary files
+.tmp-*
+
+# SQL Server backups
+*.bak
+

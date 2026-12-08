@@ -3,6 +3,7 @@ using BrokeragePlatform.MarketSimulator.Application.Interfaces;
 using BrokeragePlatform.MarketSimulator.Application.Interfaces.ExternalServices;
 using BrokeragePlatform.MarketSimulator.Application.Interfaces.ExternalServices.ExternalServices;
 using BrokeragePlatform.OMS.Infrastructure.ExternalServices;
+using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,10 +15,12 @@ namespace BrokeragePlatform.MarketSimulator.Api.Controllers
     {
         private readonly MarketSimulator.Application.Interfaces.ExternalServices.ExternalServices.ISymbolApiClient _symbolApiClient;
         private readonly ISymbolService _symbolService;
-        public SymbolController(ISymbolApiClient symbolApiClient, ISymbolService symbolService)
+        private readonly ISender _sender;
+        public SymbolController(ISymbolApiClient symbolApiClient, ISymbolService symbolService, ISender sender)
         {
             _symbolApiClient = symbolApiClient;
             _symbolService = symbolService;
+            _sender = sender;
         }
         
 

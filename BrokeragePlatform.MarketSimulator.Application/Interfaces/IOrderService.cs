@@ -11,5 +11,9 @@ namespace BrokeragePlatform.MarketSimulator.Application.Interfaces
         Task<bool> Create(Order item);
 
         Task<Order> GetAsync(int orderId);
+
+        Task<bool> UpdateStatus(Order order, OrderStatus status);
+
+        Task<bool> Cancel(Order order);
     }
 }

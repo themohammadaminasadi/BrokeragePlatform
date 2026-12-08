@@ -10,11 +10,20 @@
     <Folder Include="Dtos\Investor\" />
     <Folder Include="Dtos\Order\" />
     <Folder Include="Dtos\Symbols\" />
+    <Folder Include="UseCases\Market\Command\DeleteMarket\" />
+    <Folder Include="UseCases\Market\Command\CloseMarket\" />
+    <Folder Include="UseCases\Market\Command\OpenMarket\" />
+    <Folder Include="UseCases\Market\Command\SuspendMarket\" />
+    <Folder Include="UseCases\Symbol\Command\GeneratePriceSymbol\" />
+    <Folder Include="UseCases\Trade\Command\" />
+    <Folder Include="UseCases\Trade\Query\" />
   </ItemGroup>
 
 
 
 	<ItemGroup>
+		<PackageReference Include="FluentValidation" />
+		<PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
 		<PackageReference Include="MediatR" />
 		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
 		<PackageReference Include="Microsoft.Extensions.DependencyInjection" />

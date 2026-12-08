@@ -27,6 +27,7 @@ namespace BrokeragePlatform.MarketSimulator.Infrastructure.Services
         {
             ArgumentNullException.ThrowIfNull(items);
 
+
             static string GetMarketCode(int marketId) =>
                 marketId.ToString(System.Globalization.CultureInfo.InvariantCulture);
 
@@ -94,7 +95,6 @@ namespace BrokeragePlatform.MarketSimulator.Infrastructure.Services
                 marketByCode.Add(row.MarketCode, market);
             }
 
-            // بازارهای جدید باید قبل از ساخت نماد، Id داخلی بگیرند.
             await _context.SaveChangesAsync();
 
             var symbolsWithDetails = newItems
@@ -114,7 +114,7 @@ namespace BrokeragePlatform.MarketSimulator.Infrastructure.Services
 
             _context.Symbols.AddRange(symbolsWithDetails.Select(x => x.Symbol));
 
-            // شناسهٔ نمادها برای ثبت جزئیات لازم است.
+   
             await _context.SaveChangesAsync();
 
             var details = symbolsWithDetails.Select(row =>

@@ -1,3 +1,4 @@
+using BrokeragePlatform.Application;
 using BrokeragePlatform.MarketSimulator.Api.Configurations;
 using BrokeragePlatform.MarketSimulator.Api.Hubs;
 using BrokeragePlatform.MarketSimulator.Api.SignalR;
@@ -40,6 +41,8 @@ builder.Services.AddScoped<
     BrokeragePlatform.MarketSimulator.Infrastructure.Services.MarketService>();
 
 builder.Services.AddScoped<MarketJobScheduler>();
+
+builder.Services.AddApplication();
 
 builder.Services.AddQuartzConfiguration();
 

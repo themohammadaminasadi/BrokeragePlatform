@@ -9,7 +9,7 @@ namespace BrokeragePlatform.MarketSimulator.Application.Interfaces
 {
     public interface IMarketService : ICustomService<Market,int>
     {
-        Task<int> Add(AddMarketRequest item);
+        Task<int> Add(Market item);
         Task<MarketSession> GetByDay(DateOnly day);
         Task<Market?> GetAsync(int id);
         Task<List<Market>> GetAllAsync();

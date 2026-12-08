@@ -1,4 +1,4 @@
-﻿using BrokeragePlatform.MarketSimulator.Api.Wrappers;
+﻿using BrokeragePlatform.MarketSimulator.Application.Common.Wrappers;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BrokeragePlatform.MarketSimulator.Api.Extensions;

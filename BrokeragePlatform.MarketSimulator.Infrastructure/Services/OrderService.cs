@@ -50,15 +50,14 @@ namespace BrokeragePlatform.MarketSimulator.Infrastructure.Services
           return Result > 0;
         }
 
-        public async Task<bool> Cancel(int orderId)
+        public async Task<bool> Cancel(Order order)
         {
-            var order = await GetAsync(orderId);
-            
-            if (order == null)
-                return false;
             order.Cancel();
+
             _context.Orders.Update(order);
+
             var result = await _context.SaveChangesAsync();
+
             return result > 0;
         }
 
@@ -67,12 +66,8 @@ namespace BrokeragePlatform.MarketSimulator.Infrastructure.Services
             return await _context.Orders.FirstOrDefaultAsync(x=>x.Id == orderId) ?? throw new Exception("Order not found");  
         }
 
-        public async Task<bool> UpdateStatus(int orderId, OrderStatus status)
+        public async Task<bool> UpdateStatus(Order order, OrderStatus status)
         {
-            var order = await GetAsync(orderId);
-            if (order == null)
-                return false;
-
             order.ChangeStatus(status);
             
             _context.Orders.Update(order);

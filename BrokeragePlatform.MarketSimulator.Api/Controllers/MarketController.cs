@@ -2,6 +2,11 @@
 using BrokeragePlatform.MarketSimulator.Api.Wrappers;
 using BrokeragePlatform.MarketSimulator.Application.Dtos.Market;
 using BrokeragePlatform.MarketSimulator.Application.Interfaces;
+using BrokeragePlatform.MarketSimulator.Application.UseCases.Market.Command.AddMarket;
+using BrokeragePlatform.MarketSimulator.Application.UseCases.Market.Command.CancelMarket;
+using BrokeragePlatform.MarketSimulator.Application.UseCases.Market.Query.GetByCode;
+using BrokeragePlatform.MarketSimulator.Application.UseCases.Orders.Commands.Cancel;
+using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
@@ -12,41 +17,37 @@ namespace BrokeragePlatform.MarketSimulator.Api.Controllers
     [ApiController]
     public class MarketController : ControllerBase
     {
+        private readonly ISender _sender;
         private readonly IMarketService _marketService;
-        public MarketController(IMarketService marketSerivce)
+        public MarketController(IMarketService marketSerivce, ISender sender)
         {
             _marketService = marketSerivce;
+            _sender = sender;
         }
-        [HttpGet]
-        public async Task<IActionResult> GetByCode(string code)
+        [HttpGet("GetByCode")]
+        public async Task<IActionResult> Get(GetByCodeQuery query)
         {
-            var market = await _marketService.GetByCodeAsync(code);
+            var result = await _sender.Send(query);
 
-            if (market is null)
-                return Wrappers.Result
-                    .Failure<bool>(Error.MarketNotFound, HttpStatusCode.NotFound)
-                    .ToActionResult();
-
-            return Ok(market);
+            return result.ToActionResult();
         }
 
-        [HttpPost]
-        public async Task<IActionResult> Add(string code , string name , bool isActive)
+
+        [HttpPost("Cancel")]
+        public async Task<IActionResult> Post([FromBody]CancelMarketCommand command)
         {
-            AddMarketRequest request = new AddMarketRequest
-            {
-                Name = name,
-                Code = code,
-                IsActive = isActive
-            };
-            var marketId = await _marketService.Add(request);
+            var result = await _sender.Send(command);
 
-            if (marketId > 0)
-            {
-                return Wrappers.Result.Success(marketId).ToActionResult();
-            }
+            return result.ToActionResult();
+        }   
 
-            return BadRequest();
+        [HttpPost("Add")]
+        public async Task<IActionResult> Post([FromBody]AddMarketCommand command)
+        {
+            
+            var result = await _sender.Send(command);
+
+            return result.ToActionResult();
         }
 
         //Active Market 

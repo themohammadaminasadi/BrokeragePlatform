@@ -34,23 +34,28 @@ namespace BrokeragePlatform.Infrastructure.Services
 
         public async Task<List<int>> AddRange(List<SymbolDto> items)
         {
+            var NewSymbol = new List<Symbol>(items.Count);
             foreach (var item in items)
             {
-                var NewSymbol = Symbol.Create(
-                    item.Name,
-                    item.Code, item.MarketId,
-                    item.Status,
-                    item.Id,
-                    item.SymbolCompanyName,
-                    item.LastPrice);
 
-                _context.Symbols.Add(NewSymbol);
+                if(Enum.TryParse<Domain.Enums.Symbol.SymbolStatus>(item.Status,ignoreCase:true, out var status) || 
+                    Enum.IsDefined(typeof(Domain.Enums.Symbol.SymbolStatus), item.Status))
+                {
+                    throw new Exception("وضعیت نماد معتبر نمی باشد");
+                }
+                NewSymbol.Add(Symbol.Create(
+                   item.Name,
+                   item.Code, item.MarketId,
+                   symbolStatus: status,
+                   item.Id,
+                   item.SymbolCompanyName,
+                   item.LastPrice));
             }
 
 
+            _context.Symbols.AddRange(NewSymbol);
             var Result = await _context.SaveChangesAsync();
-
-            return Result;
+            return NewSymbol.Select(x=>x.Id).ToList();
         }
 
         public async Task<int> AddSymbol(CreateSymbol item)
@@ -143,6 +148,11 @@ namespace BrokeragePlatform.Infrastructure.Services
                 .Where(x => x.Code == code)
                 .SelectMany(x=>x.SymbolDetails)
                 .AnyAsync(p => price >= p.FromPrice && price <= p.ToPrice);
+        }
+
+        Task<int> ISymbolService.AddRange(List<SymbolDto> item)
+        {
+            throw new NotImplementedException();
         }
     }
 }

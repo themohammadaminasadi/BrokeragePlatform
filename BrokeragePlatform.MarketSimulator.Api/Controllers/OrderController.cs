@@ -26,27 +26,17 @@ namespace BrokeragePlatform.MarketSimulator.Api.Controllers
         [HttpPost("Create")]
         public async Task<IActionResult> Post(CreateOrderCommand command,CancellationToken ct)
         {
-            var Result = await _sender.Send(command,ct);
-            
-            if (!Result)
-            {
-                return Wrappers.Result
-                  .Failure<bool>(new Wrappers.Error("Order.BadRequest", "Order could not be created."), HttpStatusCode.NotFound)
-                  .ToActionResult();
-            }
+            var result = await _sender.Send(command, ct);
 
-            return Ok();
+            return result.ToActionResult(); 
         }
 
         [HttpGet]
         public async Task<IActionResult> Get(GetOrderQuery command)
         {
-            var Order = await _sender.Send(command);
+            var result = await _sender.Send(command);
             
-            if (Order == null)
-                return BadRequest();
-
-            return Ok(Order);
+            return result.ToActionResult();
         }
     }
 }

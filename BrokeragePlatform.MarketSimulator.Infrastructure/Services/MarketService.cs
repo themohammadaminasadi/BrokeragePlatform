@@ -25,7 +25,7 @@ namespace BrokeragePlatform.MarketSimulator.Infrastructure.Services
             _schedulerFactory = schedulerFactory;
             _marketJobScheduler = marketJobScheduler;
         }
-        public async Task<int> Add(AddMarketRequest item)
+        public async Task<int> Add(Market item)
         {
             if (item is null)
             {
@@ -41,10 +41,7 @@ namespace BrokeragePlatform.MarketSimulator.Infrastructure.Services
             return Result;
         }
 
-        public Task<int> Add(Market item)
-        {
-            throw new NotImplementedException();
-        }
+  
 
         public async Task<bool> Cancell(int marketId, DateOnly day)
         {
