@@ -19,7 +19,7 @@ namespace BrokeragePlatform.Infrastructure.Services
 
         public async Task<int> Add(Market item)
         {
-            var market = Market.CreateMarket(item.Code, item.Name, item.IsActive);
+            var market = Market.CreateMarket(0,item.Code, item.Name, item.IsActive);
 
             _context.Markets.Add(market);
 

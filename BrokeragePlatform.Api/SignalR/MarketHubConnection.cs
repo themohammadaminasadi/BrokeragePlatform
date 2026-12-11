@@ -1,4 +1,6 @@
-﻿using BrokeragePlatform.Contracts.MarketData;
+﻿using BrokeragePlatform.Application.Interfaces.Symbol;
+using BrokeragePlatform.Contracts.MarketData;
+using BrokeragePlatform.Infrastructure.Services;
 using Microsoft.AspNetCore.SignalR.Client;
 
 namespace BrokeragePlatform.Api.SignalR
@@ -6,9 +8,13 @@ namespace BrokeragePlatform.Api.SignalR
     public class MarketHubConnection : BackgroundService
     {
         private readonly HubConnection _connection;
+        
+        private readonly IServiceScopeFactory _serviceScopeFactory;
 
-        public MarketHubConnection()
+        public MarketHubConnection(IServiceScopeFactory serviceScopeFactory)
         {
+            _serviceScopeFactory = serviceScopeFactory;
+            
             Console.OutputEncoding = System.Text.Encoding.UTF8;
 
             _connection = new HubConnectionBuilder()
@@ -18,7 +24,7 @@ namespace BrokeragePlatform.Api.SignalR
 
             _connection.On<List<SymbolDto>>(
            "ReceiveSymbolsSnapshot",
-           symbols =>
+           async symbols =>
            {
                Console.WriteLine($"Received {symbols.Count} symbols");
 
@@ -27,7 +33,18 @@ namespace BrokeragePlatform.Api.SignalR
                    Console.WriteLine(
                        $"{symbol.Code} - {symbol.Name} - {symbol.LastPrice}");
                }
+
+               using var scope = _serviceScopeFactory.CreateScope();
+
+               var symbolService = scope.ServiceProvider
+                   .GetRequiredService<ISymbolService>();
+
+               await symbolService.SyncSymbolsAsync(symbols);
+
+
            });
+
+            
         }
 
         protected override async Task ExecuteAsync(

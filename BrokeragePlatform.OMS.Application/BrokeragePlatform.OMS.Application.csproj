@@ -8,10 +8,17 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BrokeragePlatform.OMS.Domain\BrokeragePlatform.OMS.Domain.csproj" />
+    <ProjectReference Include="..\BrokeragePlatform.SharedApplication\BrokeragePlatform.SharedApplication.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <Folder Include="Dtos\Market\" />
   </ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="FluentValidation" />
+		<PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+		<PackageReference Include="MediatR" />
+	</ItemGroup>
 
 </Project>

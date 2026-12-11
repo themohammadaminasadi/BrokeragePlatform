@@ -198,6 +198,8 @@ namespace BrokeragePlatform.MarketSimulator.Infrastructure.Services
 
         public async Task<List<SymbolDto>> GetAllAsync()
         {
+            var countSymbol =  _context.Symbols.Count();
+            Console.WriteLine($"---------tedad--------:{countSymbol}");
             return await _context.Symbols
             .Select(symbol => new SymbolDto
             {
@@ -208,7 +210,14 @@ namespace BrokeragePlatform.MarketSimulator.Infrastructure.Services
                 MarketId = symbol.MarketId,
                 SymbolCompanyName = symbol.SymbolCompanyName,
                 Status = symbol.Status,
-                CreatAt = symbol.CreatAt
+                CreatAt = symbol.CreatAt,
+                MarketName = symbol.Market.Name,
+                MarketCode = symbol.Market.Code,
+                Details = symbol.SymbolDetails.Select(x=>new SymbolDetailsDto
+                {
+                    FromPrice = x.FromPrice,
+                    ToPrice = x.ToPrice,
+                }).ToList()
             })
             .ToListAsync();
         }

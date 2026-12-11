@@ -10,6 +10,7 @@ using BrokeragePlatform.MarketSimulator.Infrastructure.ExternalServices;
 using BrokeragePlatform.MarketSimulator.Infrastructure.Persistence.Contexts;
 using BrokeragePlatform.MarketSimulator.Infrastructure.Services;
 using BrokeragePlatform.OMS.Infrastructure.ExternalServices;
+using BrokeragePlatform.MarketSimulator.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -18,9 +19,9 @@ builder.AddServiceDefaults();
 
 // Add services to the container.
 
-builder.Services.AddDbContext<AppllicationDbContext>(options =>
-    options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection")));
+//builder.Services.AddDbContext<AppllicationDbContext>(options =>
+//    options.UseSqlServer(
+//        builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddControllers();
 
@@ -30,19 +31,16 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<ICalendarApiClient, CalendarApiClient>();
 builder.Services.AddScoped<ICalanderDayService, CalanderDayService>();
 builder.Services.AddBackgroundJobs();
-builder.Services.AddScoped<BrokeragePlatform.MarketSimulator.Application.Interfaces.ISymbolService,
-    BrokeragePlatform.MarketSimulator.Infrastructure.Services.SymbolService>();
 
 builder.Services.AddScoped<BrokeragePlatform.MarketSimulator.Application.Interfaces.ExternalServices.ExternalServices.ISymbolApiClient,
     BrokeragePlatform.MarketSimulator.Infrastructure.ExternalServices.SymbolService>();
 
-builder.Services.AddScoped<
-    BrokeragePlatform.MarketSimulator.Application.Interfaces.IMarketService,
-    BrokeragePlatform.MarketSimulator.Infrastructure.Services.MarketService>();
-
 builder.Services.AddScoped<MarketJobScheduler>();
 
 builder.Services.AddApplication();
+
+builder.Services.AddInfrastructure(
+    builder.Configuration.GetConnectionString("DefaultConnection")!);
 
 builder.Services.AddQuartzConfiguration();
 

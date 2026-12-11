@@ -24,8 +24,8 @@ namespace BrokeragePlatform.MarketSimulator.Api.Controllers
             _marketService = marketSerivce;
             _sender = sender;
         }
-        [HttpGet("GetByCode")]
-        public async Task<IActionResult> Get(GetByCodeQuery query)
+        [HttpGet]
+        public async Task<IActionResult> GetByCode(GetByCodeQuery query)
         {
             var result = await _sender.Send(query);
 
@@ -33,20 +33,18 @@ namespace BrokeragePlatform.MarketSimulator.Api.Controllers
         }
 
 
-        [HttpPost("Cancel")]
-        public async Task<IActionResult> Post([FromBody]CancelMarketCommand command)
+        [HttpPost]
+        public async Task<IActionResult> Cancel([FromBody]CancelMarketCommand command)
         {
             var result = await _sender.Send(command);
 
             return result.ToActionResult();
         }   
 
-        [HttpPost("Add")]
-        public async Task<IActionResult> Post([FromBody]AddMarketCommand command)
+        [HttpPost]
+        public async Task<IActionResult> Add([FromBody]AddMarketCommand command)
         {
-            
             var result = await _sender.Send(command);
-
             return result.ToActionResult();
         }
 

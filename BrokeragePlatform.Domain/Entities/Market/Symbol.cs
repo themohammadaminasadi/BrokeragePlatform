@@ -99,7 +99,7 @@ namespace BrokeragePlatform.Domain.Entities.Market
         }
 
 
-        public static SymbolDetails CreateDetails(decimal toPrice , decimal fromPrice , Symbol symbol)
+        public static SymbolDetails CreateDetails(long toPrice , long fromPrice , Symbol symbol)
         {
             SymbolDetails details = new SymbolDetails();
             details.FromPrice = fromPrice;
@@ -112,7 +112,7 @@ namespace BrokeragePlatform.Domain.Entities.Market
         public void DeActvie () => this.SymbolStatus = SymbolStatus.DeActived;
         public void Stoped() => this.SymbolStatus = SymbolStatus.Stoped;
 
-        public void AddPriceThreshold(decimal fromPrice , decimal toPrice)
+        public void AddPriceThreshold(long fromPrice , long toPrice)
         {
             if (fromPrice <= 0)
                 throw new InvalidPriceThresholdException($"کمترین قیمت : {fromPrice} نمیتواند از صفر کوچک تر باشد");

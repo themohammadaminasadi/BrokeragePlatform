@@ -8,6 +8,7 @@ namespace BrokeragePlatform.Domain.Enums.Symbol
     {
         Actived = 1 ,
         Stoped = 2,
-        DeActived = 3
+        DeActived = 3,
+        مجاز = 4 ,
     }
 }

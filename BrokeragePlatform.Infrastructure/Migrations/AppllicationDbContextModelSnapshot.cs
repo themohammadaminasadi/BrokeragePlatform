@@ -88,6 +88,9 @@ namespace BrokeragePlatform.Infrastructure.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<int>("MarketIdMarketSimulator")
+                        .HasColumnType("int");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -115,6 +118,9 @@ namespace BrokeragePlatform.Infrastructure.Migrations
 
                     b.Property<DateTime>("CreatAt")
                         .HasColumnType("datetime2");
+
+                    b.Property<long>("LastPrice")
+                        .HasColumnType("bigint");
 
                     b.Property<int>("MarketId")
                         .HasColumnType("int");
@@ -144,14 +150,14 @@ namespace BrokeragePlatform.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SymbolDetailId"));
 
-                    b.Property<decimal>("FromPrice")
-                        .HasColumnType("decimal(18,2)");
+                    b.Property<long>("FromPrice")
+                        .HasColumnType("bigint");
 
                     b.Property<int>("SymbolId")
                         .HasColumnType("int");
 
-                    b.Property<decimal>("ToPrice")
-                        .HasColumnType("decimal(18,2)");
+                    b.Property<long>("ToPrice")
+                        .HasColumnType("bigint");
 
                     b.HasKey("SymbolDetailId");
 

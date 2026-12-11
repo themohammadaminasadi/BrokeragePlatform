@@ -1,4 +1,4 @@
-﻿using BrokeragePlatform.OMS.Api.Wrappers;
+﻿using BrokeragePlatform.SharedPresentation.Wrappers;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BrokeragePlatform.OMS.Api.Extensions;
@@ -15,4 +15,14 @@ public static class ResultExtension
             StatusCode = (int)result.Status,
         };
     }
+
+    public static IActionResult ToActionResult<T>(
+    this global::BrokeragePlatform.SharedApplication.Wrappers.Result<T> result)
+    {
+        return new ObjectResult(result)
+        {
+            StatusCode = (int)result.Status
+        };
+    }
+
 }

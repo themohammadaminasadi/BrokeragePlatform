@@ -5,7 +5,7 @@ using System.Text;
 
 namespace BrokeragePlatform.MarketSimulator.Infrastructure.SignalR
 {
-    internal class MarketDataPublisher 
+    public class MarketDataPublisher 
     {
         //private readonly ISymbolService _symbolService;
         //private readonly IHubContext<BrokeragePlatform.MarketSimulator.api> _hubContext;

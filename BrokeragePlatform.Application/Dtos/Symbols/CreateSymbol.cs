@@ -17,7 +17,7 @@ namespace BrokeragePlatform.Application.Dtos.Symbols
         public SymbolStatus SymbolStatus { get; set; }
 
         public int MarketId { get; private set; }
-        public decimal FromPrice { get; set; }
-        public decimal ToPrice { get; set; }
+        public long FromPrice { get; set; }
+        public long ToPrice { get; set; }
     }
 }

@@ -1,6 +1,6 @@
 ﻿using System.Net;
 
-namespace BrokeragePlatform.OMS.Api.Wrappers;
+namespace BrokeragePlatform.SharedPresentation.Wrappers;
 
 public record Error(string Code, string Message)
 {

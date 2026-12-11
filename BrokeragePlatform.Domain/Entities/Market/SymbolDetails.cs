@@ -7,8 +7,8 @@ namespace BrokeragePlatform.Domain.Entities.Market
     public class SymbolDetails
     {
         public int SymbolDetailId { get; set; }
-        public decimal FromPrice { get; set; }
-        public decimal ToPrice { get; set; }
+        public long FromPrice { get; set; }
+        public long ToPrice { get; set; }
 
         //public bool IsActive { get; set; } ??
 

@@ -16,15 +16,12 @@ namespace BrokeragePlatform.Application.Interfaces.Symbol
         Task<List<BrokeragePlatform.Domain.Entities.Market.Symbol>> GetAllAsync();
         Task<bool> Delete(int id);
         Task<int> AddSymbol(CreateSymbol item);
-
         Task<int> AddRange(List<SymbolDto> item);
-
+        Task SyncSymbolsAsync(List<Contracts.MarketData.SymbolDto> items);
         Task<BrokeragePlatform.Domain.Entities.Market.Symbol?> GetSymbolByMarketSimulatorId(int id);
-
         Task<bool> ExistsSymbol(int id);
         Task<bool> ExistsSymbol(string code);
         Task<bool> IsActive(string code);
-
         Task<bool> IsRangePrice(decimal price,int id);    
         Task<bool> IsRangePrice(decimal price, string code);    
 

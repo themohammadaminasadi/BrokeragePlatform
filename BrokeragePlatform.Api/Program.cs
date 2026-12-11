@@ -6,6 +6,7 @@ using BrokeragePlatform.Api.HealthChecks;
 using BrokeragePlatform.Api.SignalR;
 using BrokeragePlatform.Application;
 using BrokeragePlatform.Application.Interfaces;
+using BrokeragePlatform.Application.Interfaces.Symbol;
 using BrokeragePlatform.Infrastructure;
 using BrokeragePlatform.Infrastructure.Persistence.Contexts;
 using BrokeragePlatform.Infrastructure.Services;
@@ -71,6 +72,7 @@ builder.Services.AddApiVersioning(options =>
 });
 
 builder.Services.AddHostedService<MarketHubConnection>();
+builder.Services.AddScoped<ISymbolService , SymbolService>();
 
 var app = builder.Build();
 

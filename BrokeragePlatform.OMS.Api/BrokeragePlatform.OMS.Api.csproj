@@ -24,6 +24,7 @@
   <ProjectReference Include="..\BrokeragePlatform.OMS.Application\BrokeragePlatform.OMS.Application.csproj" />
   <ProjectReference Include="..\BrokeragePlatform.OMS.Infrastructure\BrokeragePlatform.OMS.Infrastructure.csproj" />
   <ProjectReference Include="..\BrokeragePlatform.ServiceDefaults\BrokeragePlatform.ServiceDefaults.csproj" />
+  <ProjectReference Include="..\BrokeragePlatform.SharedPresentation\BrokeragePlatform.SharedPresentation.csproj" />
 </ItemGroup>
 
 

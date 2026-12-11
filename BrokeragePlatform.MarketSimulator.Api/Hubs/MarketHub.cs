@@ -25,7 +25,7 @@ namespace BrokeragePlatform.MarketSimulator.Api.Hubs
 
         public override async Task OnDisconnectedAsync(Exception? exception)
         {
-            Console.WriteLine($"Investor Connected : {Context.ConnectionId}");
+            Console.WriteLine($"Investor Disconnected : {Context.ConnectionId}");
 
             await base.OnDisconnectedAsync(exception);
         }

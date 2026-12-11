@@ -23,8 +23,8 @@ namespace BrokeragePlatform.MarketSimulator.Api.Controllers
             _sender = sender;
         }
 
-        [HttpPost("Create")]
-        public async Task<IActionResult> Post(CreateOrderCommand command,CancellationToken ct)
+        [HttpPost]
+        public async Task<IActionResult> Create(CreateOrderCommand command,CancellationToken ct)
         {
             var result = await _sender.Send(command, ct);
 

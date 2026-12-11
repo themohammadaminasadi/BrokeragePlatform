@@ -15,6 +15,8 @@ public class Market
 
     public string Code { get; private set; }
 
+    public int MarketIdMarketSimulator { get;private set; }
+
     public string Name { get; private set; }
 
     public bool IsActive { get; private set; }
@@ -29,9 +31,10 @@ public class Market
     private void DeActive() => this.IsActive = false;
 
 
-    public static Market CreateMarket(string code , string name , bool isActive = true)
+    public static Market CreateMarket(int marketIdMarketSimulator ,string code , string name , bool isActive = true)
     {
         var market = new Market();
+        market.MarketIdMarketSimulator = marketIdMarketSimulator;
         market.SetCode(code);
         market.SetName(name);
         market.IsActive = isActive;
@@ -52,7 +55,7 @@ public class Market
     
     private void SetCode(string code)
     {
-        if (!string.IsNullOrWhiteSpace(code))
+        if (string.IsNullOrWhiteSpace(code))
         {
             throw new DomainException("کد بازار نمیتواند خالی باشد");
         }
@@ -62,7 +65,7 @@ public class Market
     }
     private void SetName(string name)
     {
-        if (!string.IsNullOrWhiteSpace(name))
+        if (string.IsNullOrWhiteSpace(name))
         {
             throw new DomainException("نام بازار نمیتواند خالی باشد");
         }

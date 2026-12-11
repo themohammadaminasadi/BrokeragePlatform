@@ -1,5 +1,4 @@
 ﻿
-using BrokeragePlatform.Domain.ValueObjects;
 using BrokeragePlatform.OMS.Application.Dtos.Order;
 using BrokeragePlatform.OMS.Application.Interfaces;
 using BrokeragePlatform.OMS.Domain.Entities.Orders;
@@ -21,21 +20,20 @@ namespace BrokeragePlatform.OMS.Infrastructure.Services
             _context = context;
         }
 
-
-        
-
-        public async Task<Guid> Add(OMS.Application.Dtos.AddOrderRequest item)
+        public async Task<Guid> Add(Order item)
         {
             var NewOrder = Order.Create(item.InvestorId,
-                item.TradingAccountId
-                ,item.SymbolId
-                ,item.Side
-                ,OrderQuantity.Create(item.Quantity)
-                , item.Price
-                ,item.Type
-                ,item.TimeInForce);
+                 item.TradingAccountId
+                 , item.SymbolId
+                 , item.Side
+                 , item.Quantity
+                 , item.Price.Value
+                 , item.OrderType
+                 , item.TimeInForce);
+
             _context.Orders.Add(NewOrder);
 
+            //Send Authomatic to Market Simulator Or Send Event . 
             //Change Status Order To SendingMatchine. 
             NewOrder.StartSending();
 
@@ -44,9 +42,20 @@ namespace BrokeragePlatform.OMS.Infrastructure.Services
             return NewOrder.Id;
         }
 
-        public Task<Guid> Add(Order item)
+        public async Task<Domain.Entities.Orders.Order> Cancel(Guid id)
         {
-            throw new NotImplementedException();
+            var Order = await _context.Orders.FirstOrDefaultAsync(x => x.Id == id);
+
+            Order.ChangeStatus(OrderStatus.Cancllled);
+
+            var Result = await _context.SaveChangesAsync();
+
+            //Send Event 
+
+            if (Result > 0)
+                return Order;
+
+            return null;
         }
 
         public Task<bool> Delete(Guid id)
@@ -59,9 +68,10 @@ namespace BrokeragePlatform.OMS.Infrastructure.Services
             return await _context.Orders.AsNoTracking().ToListAsync();
         }
 
-        public Task<Order?> GetAsync(Guid id)
+        public async Task<Order?> GetAsync(Guid id)
         {
-            throw new NotImplementedException();
+            return await _context.Orders.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id)
+                ??throw new Exception("دیتای مورد نظر وجود ندارد");
         }
     }
 }

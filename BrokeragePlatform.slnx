@@ -47,6 +47,7 @@
   <Folder Name="/src/Shared/">
     <Project Path="BrokeragePlatform.MarketSimulator.SharedPresentation/BrokeragePlatform.MarketSimulator.SharedPresentation.csproj" Id="8101ee64-34dc-4eab-afe4-938c92a13828" />
     <Project Path="BrokeragePlatform.OMS.SharedPresentation/BrokeragePlatform.OMS.SharedPresentation.csproj" Id="bcb55c90-a5ff-4ba8-8f12-8cd2a90a32b2" />
+    <Project Path="BrokeragePlatform.SharedApplication/BrokeragePlatform.SharedApplication.csproj" Id="c409cdb2-6a93-47ff-806f-5e1e40fc58af" />
     <Project Path="BrokeragePlatform.SharedPresentation/BrokeragePlatform.SharedPresentation.csproj" Id="cb43c26a-df00-484e-bb57-a392e5f30556" />
   </Folder>
 </Solution>
