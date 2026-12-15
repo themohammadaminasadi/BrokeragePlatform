@@ -43,3 +43,8 @@ CORS :
 3- hash set 
 4- Create System Sign on (SSO)
 5- Object Storage 
+
+
+
+#####
+Use OpenTelemetry to monitor the application and collect metrics, traces, and logs for better observability.

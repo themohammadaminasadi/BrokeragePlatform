@@ -73,10 +73,15 @@ services:
       - "8080:8080"
     environment:
       ASPNETCORE_URLS: "http://+:8080"
+      OTEL_SERVICE_NAME: "BrokeragePlatform.Investor"
+      OTEL_EXPORTER_OTLP_ENDPOINT: "http://jaeger:4317"
+      OTEL_EXPORTER_OTLP_PROTOCOL: "grpc"
       ConnectionStrings__DefaultConnection: "Server=investor-db,1433;Database=BrokeragePlatform;User Id=sa;Password=${INVESTOR_SA_PASSWORD};TrustServerCertificate=True;Encrypt=True"
     depends_on:
       investor-db:
         condition: service_healthy
+      jaeger:
+        condition: service_started
     networks:
       - brokerage-network
 
@@ -87,10 +92,15 @@ services:
       - "8082:8080"
     environment:
       ASPNETCORE_URLS: "http://+:8080"
+      OTEL_SERVICE_NAME: "BrokeragePlatform.OMS"
+      OTEL_EXPORTER_OTLP_ENDPOINT: "http://jaeger:4317"
+      OTEL_EXPORTER_OTLP_PROTOCOL: "grpc"
       ConnectionStrings__DefaultConnection: "Server=oms-db,1433;Database=BrokerageOMS;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True;Encrypt=True"
     depends_on:
       oms-db:
         condition: service_healthy
+      jaeger:
+        condition: service_started
     networks:
       - brokerage-network
 
@@ -101,12 +111,28 @@ services:
       - "8083:8080"
     environment:
       ASPNETCORE_URLS: "http://+:8080"
+      OTEL_SERVICE_NAME: "BrokeragePlatform.MarketSimulator"
+      OTEL_EXPORTER_OTLP_ENDPOINT: "http://jaeger:4317"
+      OTEL_EXPORTER_OTLP_PROTOCOL: "grpc"
       ConnectionStrings__DefaultConnection: "Server=market-db,1433;Database=BrokeragePlatform.MarketSimulator;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True;Encrypt=True"
     depends_on:
       market-db:
         condition: service_healthy
+      jaeger:
+        condition: service_started
     networks:
       - brokerage-network
+
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    container_name: brokerage-jaeger
+    ports:
+      - "16686:16686"
+      - "4317:4317"
+      - "4318:4318"
+    networks:
+      - brokerage-network
+    restart: unless-stopped
 
 volumes:
   investor-data:
@@ -119,3 +145,15 @@ volumes:
 networks:
   brokerage-network:
     external: true
+
+
+
+
+
+
+
+
+
+
+
+

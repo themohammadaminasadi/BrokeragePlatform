@@ -2,6 +2,8 @@ using Asp.Versioning;
 using BrokeragePlatform.OMS.Application.Interfaces;
 using BrokeragePlatform.OMS.Infrastructure;
 using BrokeragePlatform.OMS.Infrastructure.Services;
+using OpenTelemetry.Resources;
+using OpenTelemetry.Trace;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
@@ -9,6 +11,9 @@ builder.AddServiceDefaults();
 
 
 builder.Services.AddInfrastructure(builder.Configuration);
+
+
+
 
 builder.Services.AddApiVersioning(options =>
 {

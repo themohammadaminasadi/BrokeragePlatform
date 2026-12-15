@@ -5,13 +5,15 @@ using BrokeragePlatform.MarketSimulator.Api.SignalR;
 using BrokeragePlatform.MarketSimulator.Application.Interfaces;
 using BrokeragePlatform.MarketSimulator.Application.Interfaces.ExternalServices;
 using BrokeragePlatform.MarketSimulator.Application.Interfaces.ExternalServices.ExternalServices;
+using BrokeragePlatform.MarketSimulator.Infrastructure;
 using BrokeragePlatform.MarketSimulator.Infrastructure.BackgroundJobs;
 using BrokeragePlatform.MarketSimulator.Infrastructure.ExternalServices;
 using BrokeragePlatform.MarketSimulator.Infrastructure.Persistence.Contexts;
 using BrokeragePlatform.MarketSimulator.Infrastructure.Services;
 using BrokeragePlatform.OMS.Infrastructure.ExternalServices;
-using BrokeragePlatform.MarketSimulator.Infrastructure;
 using Microsoft.EntityFrameworkCore;
+using OpenTelemetry.Resources;
+using OpenTelemetry.Trace;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -36,6 +38,7 @@ builder.Services.AddScoped<BrokeragePlatform.MarketSimulator.Application.Interfa
     BrokeragePlatform.MarketSimulator.Infrastructure.ExternalServices.SymbolService>();
 
 builder.Services.AddScoped<MarketJobScheduler>();
+
 
 builder.Services.AddApplication();
 
