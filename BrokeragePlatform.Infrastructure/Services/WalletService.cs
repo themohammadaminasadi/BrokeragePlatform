@@ -63,6 +63,54 @@ namespace BrokeragePlatform.Infrastructure.Services
 
         }
 
-        
+        public async Task<Wallet> AllocationWalletToInvestor(Guid investorId)
+        {
+            var wallet = Wallet.AllocationWallet(investorId);
+
+             _context.Wallets.Add(wallet);
+
+            var Result = await _context.SaveChangesAsync();
+
+            wallet = await _context.Wallets.FirstOrDefaultAsync(
+                x => x.InvestorId == investorId);
+
+            return wallet;
+
+        }
+
+        public async Task<bool> DepositToWallet(Guid investorId, long amount)
+        {
+
+            //Get Wallet 
+            var wallet = await Get(investorId);
+
+            if (wallet is null)
+            {
+                wallet =  await AllocationWalletToInvestor(investorId);
+            }
+
+            wallet.RegisterTransaction(
+                amount, WalletTransactionType.Deposit);
+
+
+            return true;
+
+
+
+        }
+
+        public async Task<bool> Withdrawal(Guid investorId, long amount)
+        {
+            var wallet = await Get(investorId);
+
+            if (wallet is null)
+            {
+                wallet = await AllocationWalletToInvestor(investorId);
+            }
+
+            wallet.RegisterTransaction(
+                amount, WalletTransactionType.Withdrawal);
+            return true;
+        }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using BrokeragePlatform.Domain.Entities.Investors;
 using BrokeragePlatform.Domain.Entities.Market;
 using BrokeragePlatform.Domain.Exception.Portfolio;
+using BrokeragePlatform.SharedDomain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Reflection.Metadata;
@@ -11,11 +12,9 @@ namespace BrokeragePlatform.Domain.Entities.Portfolio;
 /// <summary>
 /// پرتفوی متعلق به سرمایه گذاری شامل شناسه سرمایه گذار و تاریخ ایجاد و ...
 /// </summary>
-public class Portfolio
+public class Portfolio : IEntity,IUpdatableEntity
 {
     public Guid Id { get;private set; }
-
-    public DateTime CreatedAt { get; private set; } = DateTime.Now;
 
     public Guid InvestorId { get; private set; }
 
@@ -25,7 +24,9 @@ public class Portfolio
 
     public IReadOnlyCollection<PortfolioItem> portfolioItems => _portfolioItem.AsReadOnly();
 
-
+    public DateTime CreatedAt { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+    public DateTime? UpdatedAt { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+    public Guid UpdatedByUserId { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 
     protected Portfolio() { }
 
@@ -45,7 +46,7 @@ public class Portfolio
     public Portfolio Create(Guid investorId)
     {
         SetInvestorId(investorId);
-        InvestorId = investorId;
+        CreatedAt = DateTime.UtcNow;
         Id = Guid.NewGuid();
         return this;
     }
@@ -55,11 +56,10 @@ public class Portfolio
     /// </summary>
     /// <param name="symbolId"></param>
     /// <param name="quantity"></param>
-    public void BuyAsset(int symbolId,decimal quantity)
+    public void BuyAsset(int symbolId,long quantity)
     {
         if (quantity <= 0)
             throw new InvalidQuantityBuyAssetException($"تعداد سهم خریداری شده : {quantity} باید بزرگتر از صفر باشد.");
-
 
         var ExistingItem = _portfolioItem.FirstOrDefault(x=>x.SymbolId == symbolId);
 
@@ -81,7 +81,7 @@ public class Portfolio
     /// <param name="quantity"></param>
     /// <exception cref="ArgumentException"></exception>
     /// <exception cref="InvalidOperationException"></exception>
-    public void SellAsset(int symbolId, decimal quantity)
+    public void SellAsset(int symbolId, long quantity)
     {
         if (symbolId <= 0)
             throw new PortfolioDomainException("شناسه نماد نمیتواند کوچک تر از صفر باشد");

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BrokeragePlatform.SharedDomain.Entities;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -7,7 +8,7 @@ namespace BrokeragePlatform.Domain.Entities.Wallet
     /// <summary>
     /// سابقه عملیات مالی کیف پول، مثل واریز، برداشت و ثبت ناشی از معامله
     /// </summary>
-    public class WalletTransaction
+    public class WalletTransaction : IEntity
     {
         public Guid Id { get;private set; }
         public Guid WalletId { get;private set; }
@@ -21,19 +22,19 @@ namespace BrokeragePlatform.Domain.Entities.Wallet
         /// <summary>
         /// مبلغ عملیات مالی چه قدر بوده است؟
         /// </summary>
-        public decimal Amount { get;private set; }
+        public long Amount { get;private set; }
 
         /// <summary>
         /// موجودی کل پس از عملیات
         /// </summary>
-        public decimal BalanceAfter { get;private set; }
+        public long BalanceAfter { get;private set; }
         /// <summary>
         /// بعد از این عملیات، چه مبلغی رزرو بود؟
         /// </summary>
-        public decimal ReservedBalanceAfter { get;private set; }
+        public long ReservedBalanceAfter { get;private set; }
 
-        public WalletTransaction(Guid walletId, decimal amount, WalletTransactionType type
-            ,decimal balanceAfter,decimal reservedBalanceAfter)
+        private WalletTransaction(Guid walletId, long amount, WalletTransactionType type
+            , long balanceAfter, long reservedBalanceAfter)
         {
             if (amount <= 0)
                 throw new ArgumentException("مبلغ تراکنش باید بزرگتر از صفر باشد.", nameof(amount));
@@ -45,6 +46,16 @@ namespace BrokeragePlatform.Domain.Entities.Wallet
             CreatedAt = DateTime.UtcNow;
             BalanceAfter = balanceAfter;
             ReservedBalanceAfter = reservedBalanceAfter;
+        }
+
+        public static WalletTransaction CreateTransaction(Guid walletId,
+            long amount, WalletTransactionType type
+            , long balanceAfter, long reservedBalanceAfter)
+        {
+            var Wallet = new WalletTransaction(walletId, amount, type
+                ,balanceAfter,reservedBalanceAfter);
+
+            return Wallet;
         }
     }
 }

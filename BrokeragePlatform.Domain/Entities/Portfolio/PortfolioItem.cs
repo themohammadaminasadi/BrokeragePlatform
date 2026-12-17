@@ -1,5 +1,6 @@
 ﻿using BrokeragePlatform.Domain.Entities.Market;
 using BrokeragePlatform.Domain.Exception.Portfolio;
+using BrokeragePlatform.SharedDomain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Security.AccessControl;
@@ -10,7 +11,7 @@ namespace BrokeragePlatform.Domain.Entities.Portfolio
     /// <summary>
     /// دارایی های داخل پرتفوی شامل شناسه نماد و تعداد دارایی و ...
     /// </summary>
-    public class PortfolioItem
+    public class PortfolioItem : IEntity, IUpdatableEntity
     {
         public Guid Id { get;private set; }
 
@@ -23,18 +24,20 @@ namespace BrokeragePlatform.Domain.Entities.Portfolio
         /// </summary>
         public int SymbolId { get; set; }
 
-        public decimal Quantity { get; set; }
-
-        public DateTime CreateAt { get; set; }
+        public long Quantity { get; set; }
 
         public Symbol Symbol { get; set; } = null!;
+        public DateTime CreatedAt { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public DateTime? UpdatedAt { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public Guid UpdatedByUserId { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 
         protected PortfolioItem() { }
 
-        internal PortfolioItem(Guid portfolioId , int symbolId , decimal quantity)
+        internal PortfolioItem(Guid portfolioId , int symbolId , long quantity)
         {
             if (portfolioId == Guid.Empty)
                 throw new PortfolioDomainException("شناسه پرتفو نمیتواند خالی باشد");
+
             if (symbolId <= 0)
                 throw new ArgumentException("شناسه ی نماد نمیتواند کوچک از صفر باشد", nameof(symbolId));
 
@@ -44,19 +47,22 @@ namespace BrokeragePlatform.Domain.Entities.Portfolio
             SymbolId = symbolId;
             Id = Guid.NewGuid();
             PortfolioId = portfolioId;
-            CreateAt = DateTime.Now;
+            CreatedAt = DateTime.Now;
            
         }
 
-        internal void AddQuantity(decimal amount)
+        internal void AddQuantity(long amount)
         {
             if (amount <= 0)
                 throw new InvalidOperationException("مقدار افزایش سهم باید بزرگ تر از صفر باشد");
 
             Quantity += amount;
+            UpdatedAt = DateTime.Now;
+            //Refactor And Create User Class For Admin 
+            UpdatedByUserId = Portfolio.InvestorId;
         }
 
-        internal void DeductQuantity(decimal amount)
+        internal void DeductQuantity(long amount)
         {
             if (amount <= 0)
                 throw new InvalidOperationException("مقدار کاهش سهم باید بزرگ تر از صفر باشد");
@@ -65,9 +71,12 @@ namespace BrokeragePlatform.Domain.Entities.Portfolio
                 throw new InvalidOperationException("موجودی سهام کافی نیست");
 
             Quantity -= amount;
+            UpdatedAt = DateTime.Now;
+            //Refactor And Create User Class For Admin 
+            UpdatedByUserId = Portfolio.InvestorId;
         }
 
-        private void SetQuantity(decimal quantity)
+        private void SetQuantity(long quantity)
         {
             if (quantity <= 0)
                 throw new ArgumentException("تعداد اولیه دارایی نمیتواند منفی باشد");

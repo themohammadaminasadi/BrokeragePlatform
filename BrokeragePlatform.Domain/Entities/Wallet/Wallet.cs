@@ -1,5 +1,6 @@
 ﻿using BrokeragePlatform.Domain.Entities.Investors;
 using BrokeragePlatform.Domain.Shared.Exceptions;
+using BrokeragePlatform.SharedDomain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
@@ -11,7 +12,7 @@ namespace BrokeragePlatform.Domain.Entities.Wallet
     /// <summary>
     /// وضعیت مالی کیف پول، شامل موجودی و رزرو شده
     /// </summary>
-    public class Wallet
+    public class Wallet : IEntity , IUpdatableEntity
     {
         private readonly List<WalletTransaction> _transactions = new();
         public Guid Id { get;private set; }
@@ -21,17 +22,17 @@ namespace BrokeragePlatform.Domain.Entities.Wallet
         /// <summary>
         /// موجودی کل
         /// </summary>
-        public decimal Balance { get;private set; }
+        public long Balance { get;private set; }
 
         /// <summary>
         /// موجودی رزرو شده
         /// </summary>
-        public decimal ReserveBalance { get;private set; }
+        public long ReserveBalance { get;private set; }
 
         /// <summary>
         /// موجودی قابل استفاده - محاسباتی هست
         /// </summary>
-        public decimal AvailableBalance => Balance - ReserveBalance;
+        public long AvailableBalance => Balance - ReserveBalance;
 
         public Currency Currency { get; private set; }
 
@@ -43,18 +44,44 @@ namespace BrokeragePlatform.Domain.Entities.Wallet
         public IReadOnlyCollection<WalletTransaction> Transactions
             => _transactions.AsReadOnly();
 
+        public DateTime? UpdatedAt { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public Guid UpdatedByUserId { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+
         protected Wallet(){ }
 
-        public static Wallet UpdateReserve( decimal reserveBalance)
+        private Wallet( Guid investorId,
+            long balance
+            , long reserveBalance
+            , Currency currency, WalletStatus status)
+        {
+            Id = Guid.NewGuid();
+            InvestorId = investorId;
+            Balance = balance;
+            ReserveBalance = reserveBalance;
+            Currency = currency;
+            Status = status;
+            CreatedAt = DateTime.Now;
+            
+        }
+
+
+
+        //Refactor : 
+        public static Wallet UpdateReserve(long reserveBalance)
         {
             var Wallet = new Wallet();  
             Wallet.ReserveBalance += reserveBalance;
             return Wallet;
-
         }
 
-        public void RegisterTransaction(decimal amount,WalletTransactionType type,
-            string description = "") 
+        public static Wallet AllocationWallet(Guid investorId)
+        {
+            var Wallet = new Wallet(investorId, 0, 0, Currency.IRR, WalletStatus.Actvie);
+            return Wallet;
+        }
+
+        public void RegisterTransaction(long amount,WalletTransactionType type
+            ,string description = "") 
         {
             if (type == WalletTransactionType.Withdrawal && AvailableBalance < amount) 
             {
@@ -89,8 +116,8 @@ namespace BrokeragePlatform.Domain.Entities.Wallet
                     throw new ArgumentOutOfRangeException(nameof(type), $"نوع تراکنش {type} تعریف نشده است.");
 
             }
-
-            var Transaction = new WalletTransaction(this.Id,amount,type,Balance,
+            
+            var Transaction = WalletTransaction.CreateTransaction(this.Id,amount,type,Balance,
                 ReserveBalance);
 
 
