@@ -11,4 +11,8 @@
     <Folder Include="Exception\Symbol\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\BrokeragePlatform.SharedDomain\BrokeragePlatform.SharedDomain.csproj" />
+  </ItemGroup>
+
 </Project>

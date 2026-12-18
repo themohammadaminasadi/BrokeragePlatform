@@ -37,6 +37,29 @@ namespace BrokeragePlatform.Api.Controllers
 
         }
 
+        [HttpPost]
+        public async Task<IActionResult> Withdrawal([FromBody] Guid investorId,long amount)
+        {
+            var result = await _walletService.Withdrawal(investorId, amount);
+            return result
+            ? Result.Success(true).ToActionResult()
+            : Result.Failure<bool>(
+                new Error("Wallet.WithdrawalRejected", "Withdrawal was rejected."),
+                HttpStatusCode.Conflict).ToActionResult();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Deposit([FromBody] Guid investorId, long amount)
+        {
+            var result = await _walletService.DepositToWallet(investorId, amount);
+
+            return result
+            ? Result.Success(true).ToActionResult()
+            : Result.Failure<bool>(
+                new Error("Wallet.WithdrawalRejected", "Withdrawal was rejected."),
+                HttpStatusCode.Conflict).ToActionResult();
+        }
+
         //public async Task<IActionResult> Reserve(ReserveWalletRequest dto)
         //{
         //    var HasBalance = await _walletService.HasBalance(dto.InvestorId, dto.OrderPrice);

@@ -40,7 +40,7 @@ public class OrderController : ControllerBase
     }
 
     [ApiVersion(1)]
-    [Obsolete("این متد از دسترس  خازج شده است")]
+    [Obsolete("این متد از دسترس  خارج شده است")]
     [ProducesResponseType(typeof(ProblemDetails),StatusCodes.Status410Gone)]
     [HttpPost]
     public async Task<IActionResult> AddOrder(RegisterOrderRequest dto)
