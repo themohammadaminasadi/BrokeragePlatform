@@ -2,6 +2,7 @@
 using BrokeragePlatform.Domain.Entities.Market;
 //using BrokeragePlatform.Domain.Entities.Orders;
 using BrokeragePlatform.Domain.Entities.Wallet;
+using BrokeragePlatform.Domain.Entities.Watchlist;
 using BrokeragePlatform.Infrastructure.Persistence.Configurations;
 using BrokeragePlatform.Infrastructure.Persistence.Configurations.Market;
 using Microsoft.EntityFrameworkCore;
@@ -19,6 +20,8 @@ namespace BrokeragePlatform.Infrastructure.Persistence.Contexts
         }
 
         public DbSet<Investor> Investors { get; set; }
+        public DbSet<WatchList> WatchLists { get; set; }
+        public DbSet<WatchListItem> WatchListItems { get; set; }
         public DbSet<TradingAccount> TradingAccounts { get; set; }
         public DbSet<SymbolDetails> SymbolDetails { get; set; }
         public DbSet<IndividualInvestor> IndividualInvestor { get; set; }
