@@ -6,6 +6,7 @@ using BrokeragePlatform.Application.Dtos.Investor;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
 using System;
+using Microsoft.AspNetCore.Authorization;
 
 namespace BrokeragePlatform.Api.Controllers
 {
@@ -57,7 +58,8 @@ namespace BrokeragePlatform.Api.Controllers
                 nationalCode = dto.nationalCode
             });
         }
-        
+
+        [Authorize]
         [MapToApiVersion(1)]
         [HttpPost()]
         public async Task<IActionResult> AddLegal([FromBody] AddLegalInvestorRequest dto)

@@ -138,7 +138,9 @@ app.UseCors(MyAllowSpecificOrigins);
 
 app.UseHttpsRedirection();
 
-app.UseAuthorization();
+app.UseAuthentication(); // Who are you? (IdentityServer)
+app.UseAuthorization(); // Are you allowed? (IdentityServer)
+
 
 
 

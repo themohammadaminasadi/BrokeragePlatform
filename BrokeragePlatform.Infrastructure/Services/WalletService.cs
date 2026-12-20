@@ -45,7 +45,7 @@ namespace BrokeragePlatform.Infrastructure.Services
                 .FirstOrDefaultAsync(x => x.InvestorId == InvestorId);
         }
 
-        public async Task<decimal> UpdateReserveBalance(Guid investorId, decimal price)
+        public async Task<decimal> UpdateReserveBalance(Guid investorId, long price)
         {
             var Wallet = await _context.Wallets
                 .FirstOrDefaultAsync(x => x.InvestorId == investorId);
@@ -111,6 +111,11 @@ namespace BrokeragePlatform.Infrastructure.Services
             wallet.RegisterTransaction(
                 amount, WalletTransactionType.Withdrawal);
             return true;
+        }
+
+        public Task<decimal> UpdateReserveBalance(Guid investorId, decimal price)
+        {
+            throw new NotImplementedException();
         }
     }
 }

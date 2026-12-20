@@ -17,7 +17,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageVersion Include="Microsoft.Extensions.Http.Resilience" />
+		<!--<PackageVersion Include="Microsoft.Extensions.Http.Resilience" />-->
 	</ItemGroup>
 
 	<ItemGroup>
