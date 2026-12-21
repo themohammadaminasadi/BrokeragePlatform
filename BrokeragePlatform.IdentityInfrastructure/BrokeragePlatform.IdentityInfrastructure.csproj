@@ -10,4 +10,9 @@
 		<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <ProjectReference Include="..\BrokeragePlatform.SharedDomain\BrokeragePlatform.SharedDomain.csproj" />
+	  <ProjectReference Include="..\BrokeragePlatform.SharedInfrastructure\BrokeragePlatform.SharedInfrastructure.csproj" />
+	</ItemGroup>
+
 </Project>

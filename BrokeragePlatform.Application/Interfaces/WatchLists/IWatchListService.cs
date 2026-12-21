@@ -8,5 +8,6 @@ namespace BrokeragePlatform.Application.Interfaces.WatchLists
 {
     public interface IWatchListService : ICustomService<WatchList,int>
     {
+        public Task<int> AddSymbolToWatchList(int watchListId, int symbolId);
     }
 }

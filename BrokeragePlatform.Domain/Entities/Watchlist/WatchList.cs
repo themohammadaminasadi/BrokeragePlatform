@@ -17,7 +17,6 @@ namespace BrokeragePlatform.Domain.Entities.Watchlist
 
         public string Name { get; private set; }
 
-        public DateTime CreatedAt { get; private set; }
 
         public Guid InvestorId { get; private set; }
 
@@ -32,6 +31,8 @@ namespace BrokeragePlatform.Domain.Entities.Watchlist
         private readonly List<WatchListItem> _items = new();
 
         public IReadOnlyCollection<WatchListItem> Items => _items.AsReadOnly();
+
+        public DateTime CreatedAt { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 
         protected WatchList()
         {
@@ -63,7 +64,16 @@ namespace BrokeragePlatform.Domain.Entities.Watchlist
             return item;
         }
 
-        
+        public void RemoveSymbolFromList(int symbolId)
+        {
+            var item = _items.FirstOrDefault(x => x.SymbolId == symbolId);
+            if (item != null)
+            {
+                _items.Remove(item);
+            }
+        }
+
+
 
     }
 }
