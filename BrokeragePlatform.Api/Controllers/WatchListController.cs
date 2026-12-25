@@ -68,8 +68,9 @@ namespace BrokeragePlatform.Api.Controllers
         [HttpDelete]
         public async Task<IActionResult> RemoveSymbolFromWatchList([FromBody] int watchListId, int symbolId)
         {
-            var result = await _watchListService.RemoveSymbolFromWatchList(watchListId, symbolId);
-            return Ok(result);
+            //var result = await _watchListService.RemoveSymbolFromWatchList(watchListId, symbolId);
+            //return Ok(result);
+            return Ok();
         }
     }
 }

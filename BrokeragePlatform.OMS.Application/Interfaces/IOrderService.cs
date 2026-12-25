@@ -13,6 +13,6 @@ namespace BrokeragePlatform.OMS.Application.Interfaces
         Task<Domain.Entities.Orders.Order?> GetAsync(Guid id);
         Task<List<Domain.Entities.Orders.Order>> GetAllAsync();
         Task<Domain.Entities.Orders.Order> Cancel(Guid id);
-        
+        Task<Domain.Entities.Orders.Order> GetWithInvestorId(Guid investorId);        
     }
 }

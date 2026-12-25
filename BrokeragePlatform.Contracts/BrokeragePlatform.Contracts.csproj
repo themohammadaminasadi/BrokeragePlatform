@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\BrokeragePlatform.MarketSimulator.Domain\BrokeragePlatform.MarketSimulator.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

@@ -73,5 +73,10 @@ namespace BrokeragePlatform.OMS.Infrastructure.Services
             return await _context.Orders.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id)
                 ??throw new Exception("دیتای مورد نظر وجود ندارد");
         }
+
+        public async Task<Order> GetWithInvestorId(Guid investorId)
+        {
+            return await _context.Orders.FirstOrDefaultAsync(x => x.InvestorId == investorId);
+        }
     }
 }

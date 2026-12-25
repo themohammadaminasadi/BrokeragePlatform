@@ -14,6 +14,7 @@ using OpenTelemetry.Trace;
 using System.Net;
 using System.Reflection;
 using System.Threading;
+using BrokeragePlatform.OMS.Application.UseCases.Order.Queris.GetWithInvestorId;
 
 namespace BrokeragePlatform.OMS.Api.Controllers;
 [ApiController]
@@ -27,10 +28,10 @@ public class OrderController : ControllerBase
     private IOrderService _orderService;
     private ISender _sender;
     public OrderController(
-        IInvestorApiClient investorApiClient,ISymbolApiClient symbolApiClient
-        ,IWalletApiClient walletApiClient
-        ,IOrderService orderService
-        ,ISender sender)
+        IInvestorApiClient investorApiClient, ISymbolApiClient symbolApiClient
+        , IWalletApiClient walletApiClient
+        , IOrderService orderService
+        , ISender sender)
     {
         _investorApiClient = investorApiClient;
         _symbolApiClient = symbolApiClient;
@@ -39,9 +40,15 @@ public class OrderController : ControllerBase
         _sender = sender;
     }
 
+
+    //Cancle Order 
+    //Check Submit By Order 
+    //Joda kardan dokme Buy and Sell 
+
+
     [ApiVersion(1)]
     [Obsolete("این متد از دسترس  خارج شده است")]
-    [ProducesResponseType(typeof(ProblemDetails),StatusCodes.Status410Gone)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status410Gone)]
     [HttpPost]
     public async Task<IActionResult> AddOrder(RegisterOrderRequest dto)
     {
@@ -99,16 +106,16 @@ public class OrderController : ControllerBase
 
         Application.Dtos.AddOrderRequest orderRequest =
                 new Application.Dtos.AddOrderRequest
-                {InvestorId =  dto.InvestorId
-                ,TradingAccountId = dto.TradingAccountId
-                ,SymbolId =  symbol.Id
-                ,Side = dto.Side
-                ,Quantity= dto.Quantity
-                ,Price = dto.Price.Value
-                ,Type =  dto.Type
-                ,TimeInForce = dto.TimeInForce ?? TimeInForce.Day
+                { InvestorId = dto.InvestorId
+                , TradingAccountId = dto.TradingAccountId
+                , SymbolId = symbol.Id
+                , Side = dto.Side
+                , Quantity = dto.Quantity
+                , Price = dto.Price.Value
+                , Type = dto.Type
+                , TimeInForce = dto.TimeInForce ?? TimeInForce.Day
                 };
-                 
+
 
         // Add Order : 
 
@@ -118,9 +125,9 @@ public class OrderController : ControllerBase
         //IF Exception in Order We should be Cancle Reserve For User .  
 
         //return Wrappers.Result.Create<Guid>(Result).ToActionResult();
-        
+
         return Problem(
-            statusCode:StatusCodes.Status410Gone,
+            statusCode: StatusCodes.Status410Gone,
             title: "متد مد نظر دیگر در دسترس نخواهد بود",
             detail: "خواهشمند است از متد Add برای ثبت سفارش استفاده کنید"
             );
@@ -223,7 +230,7 @@ public class OrderController : ControllerBase
 
     [ApiVersion(3)]
     [HttpPost]
-    public async Task<IActionResult> Add(RegisterOrderRequest dto,CancellationToken cancellationToken)
+    public async Task<IActionResult> Add(RegisterOrderRequest dto, CancellationToken cancellationToken)
     {
         //Amin Must To Do Add Parameter AccountType In Investor Service and Controller Check investor for register order
 
@@ -256,6 +263,18 @@ public class OrderController : ControllerBase
         var orderPrice = dto.Price * dto.Quantity;
 
         //Send Order Price To Investor For Checking Wallet 
+
+        //CHECK SIDE ORDER : 
+
+        if (dto.Side == OrderSide.Buy)
+        {
+
+        }
+
+        if (dto.Side == OrderSide.Sell)
+        {
+
+        }
 
         var checkWallet = await _walletApiClient.WalletEgilibility(dto.InvestorId);
 
@@ -309,11 +328,22 @@ public class OrderController : ControllerBase
         return result.ToActionResult();
 
     }
+    
+    
+    
+    
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
         var orders = await _orderService.GetAllAsync();
 
         return Ok(orders);
+    }
+
+    [HttpGet($"GetOrder")]
+    public async Task<IActionResult> Get(GetWithInvestorIdQuery query)
+    {
+        var result = _sender.Send(query);
+        return Ok(result);
     }
 }
