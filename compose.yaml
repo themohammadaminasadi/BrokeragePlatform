@@ -66,6 +66,35 @@ services:
       retries: 10
       start_period: 30s
 
+
+  keycloak-db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: brokerage-keycloak-db
+    restart: unless-stopped
+
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${KEYCLOAK_SA_PASSWORD}"
+
+    ports:
+      - "1437:1433"
+
+    volumes:
+      - keycloak-data:/var/opt/mssql
+
+    networks:
+      - brokerage-network
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -C -Q "SELECT 1" || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+
   investor-api:
     image: mohammadaminasadi1379/brokerage-investor-api:v7
     
@@ -134,6 +163,35 @@ services:
       - brokerage-network
     restart: unless-stopped
 
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.4
+    container_name: brokerage-keycloak
+    restart: unless-stopped
+
+    command: start-dev
+
+    ports:
+      - "127.0.0.1:8084:8080"
+
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: "${KEYCLOAK_ADMIN}"
+      KC_BOOTSTRAP_ADMIN_PASSWORD: "${KEYCLOAK_ADMIN_PASSWORD}"
+
+      KC_DB: mssql
+      KC_DB_URL: "jdbc:sqlserver://keycloak-db:1433;databaseName=KeycloakDb;encrypt=true;trustServerCertificate=true"
+      KC_DB_USERNAME: "${KEYCLOAK_DB_USER}"
+      KC_DB_PASSWORD: "${KEYCLOAK_DB_PASSWORD}"
+
+      KC_HEALTH_ENABLED: "true"
+
+    depends_on:
+      keycloak-db:
+        condition: service_healthy
+
+    networks:
+      - brokerage-network
+
 volumes:
   investor-data:
     external: true
@@ -141,6 +199,8 @@ volumes:
     external: true
   market-data:
     external: true
+
+  keycloak-data:
 
 networks:
   brokerage-network:

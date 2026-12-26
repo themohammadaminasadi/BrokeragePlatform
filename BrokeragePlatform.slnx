@@ -2,6 +2,9 @@
   <Folder Name="/Docs/">
     <File Path="DomainSpecification.txt" />
   </Folder>
+  <Folder Name="/keycloak/">
+    <File Path="Dockerfile" />
+  </Folder>
   <Folder Name="/Solution Items/">
     <File Path=".env" />
     <File Path="compose.yaml" />
