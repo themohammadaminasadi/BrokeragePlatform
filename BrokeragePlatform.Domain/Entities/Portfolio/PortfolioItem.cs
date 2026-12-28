@@ -26,6 +26,16 @@ namespace BrokeragePlatform.Domain.Entities.Portfolio
 
         public long Quantity { get; set; }
 
+        /// <summary>
+        /// سهام رزرو شده برای سفارش های فروش
+        /// </summary>
+        public long ReservedQuantity { get; set; }
+
+        /// <summary>
+        ///  سهام قابل فروش
+        /// </summary>
+        public long AvailableQuantity => Quantity - ReservedQuantity;
+
         public Symbol Symbol { get; set; } = null!;
         public DateTime CreatedAt { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public DateTime? UpdatedAt { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
@@ -49,6 +59,20 @@ namespace BrokeragePlatform.Domain.Entities.Portfolio
             PortfolioId = portfolioId;
             CreatedAt = DateTime.Now;
            
+        }
+
+        internal void ReserveQuantity(long amount)
+        {
+            if (amount <= 0)
+                throw new InvalidOperationException("مقدار رزرو سهم باید بزرگ تر از صفر باشد");
+            
+            if (AvailableQuantity - amount < 0)
+                throw new InvalidOperationException("موجودی سهام کافی نیست");
+            
+            ReservedQuantity += amount;
+            UpdatedAt = DateTime.Now;
+            //Refactor And Create User Class For Admin 
+            UpdatedByUserId = Portfolio.InvestorId;
         }
 
         internal void AddQuantity(long amount)

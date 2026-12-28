@@ -20,6 +20,8 @@ public class Portfolio : IEntity,IUpdatableEntity
 
     public Investor Investor { get; private set; }
 
+ 
+
     private readonly List<PortfolioItem> _portfolioItem = new();
 
     public IReadOnlyCollection<PortfolioItem> portfolioItems => _portfolioItem.AsReadOnly();
@@ -94,6 +96,20 @@ public class Portfolio : IEntity,IUpdatableEntity
         }
 
         ExistingItem.DeductQuantity(quantity);
+    }
+
+    public void ReserveAsset(int symbolId, long quantity)
+    {
+        if (symbolId <= 0)
+            throw new PortfolioDomainException("شناسه نماد نمیتواند کوچک تر از صفر باشد");
+        
+        var ExistingItem = _portfolioItem.FirstOrDefault(x => x.SymbolId == symbolId);
+        
+        if (ExistingItem == null)
+        {
+            throw new PortfolioDomainException("این نماد در پرتفوی شما وجود ندارد.");
+        }
+        ExistingItem.ReserveQuantity(quantity);
     }
 
 }

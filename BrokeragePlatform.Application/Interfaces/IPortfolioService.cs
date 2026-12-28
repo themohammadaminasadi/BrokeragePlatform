@@ -21,5 +21,9 @@ namespace BrokeragePlatform.Application
         Task<bool> ExistsByInvestor(Guid investorId);
 
         Task<Portfolio?> GetByInvestorIdAsync(Guid investorId);
+
+        Task<long> ReserveQuantity(Guid investorId,int symbolId, long amount);
+
+        Task<bool> UpdateReserveQuantity(Guid investorId, string symbolCode, decimal amount);
     }
 }

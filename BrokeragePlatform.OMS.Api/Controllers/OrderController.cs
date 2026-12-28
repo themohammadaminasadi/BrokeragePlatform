@@ -268,26 +268,36 @@ public class OrderController : ControllerBase
 
         if (dto.Side == OrderSide.Buy)
         {
+            var checkWallet = await _walletApiClient.WalletEgilibility(dto.InvestorId);
+
+            if (!checkWallet)
+                return BadRequest("پردازش اولیه کیف پول شما به مشکل خورده است");
+
+
+            //IF Order Was Buy
+            var reserve = await _walletApiClient.Reserve(orderPrice.Value, dto.InvestorId);
+
+            //IF Order Was Sell , We Should Rerserve Quantity From Portfolio
+
+            if (!checkWallet)
+                return BadRequest("امکان رزور اولیه از کیف پول شما وچود ندارد");
+
+
+
 
         }
 
         if (dto.Side == OrderSide.Sell)
         {
 
+
+            //Reserve Quantity From Portfolio :
         }
 
-        var checkWallet = await _walletApiClient.WalletEgilibility(dto.InvestorId);
 
-        if (!checkWallet)
-            return BadRequest("پردازش اولیه کیف پول شما به مشکل خورده است");
 
         //IF Order Was Buy 
-        var reserve = await _walletApiClient.Reserve(orderPrice.Value, dto.InvestorId);
 
-        //IF Order Was Sell , We Should Rerserve Quantity From Portfolio
-
-        if (!checkWallet)
-            return BadRequest("امکان رزور اولیه از کیف پول شما وچود ندارد");
 
         long Price = 0;
 

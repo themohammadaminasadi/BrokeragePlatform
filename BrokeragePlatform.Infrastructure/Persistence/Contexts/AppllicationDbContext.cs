@@ -1,5 +1,7 @@
 ﻿using BrokeragePlatform.Domain.Entities.Investors;
 using BrokeragePlatform.Domain.Entities.Market;
+using BrokeragePlatform.Domain.Entities.Portfolio;
+
 //using BrokeragePlatform.Domain.Entities.Orders;
 using BrokeragePlatform.Domain.Entities.Wallet;
 using BrokeragePlatform.Domain.Entities.Watchlist;
@@ -30,6 +32,7 @@ namespace BrokeragePlatform.Infrastructure.Persistence.Contexts
         public DbSet<Symbol> Symbols { get; set; }
         //public DbSet<Order> Orders { get; set; }
         public DbSet<Wallet> Wallets { get; set; }
+        public DbSet<Portfolio> Portfolios { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
