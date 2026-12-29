@@ -72,6 +72,8 @@ Use OpenTelemetry to monitor the application and collect metrics, traces, and lo
 Idempotency، تأیید دریافت (Acknowledgment)، مدیریت قطع اتصال و بازیابی پیام‌های ازدست‌رفته را اضافه کنیم.
 
 
+Create Saga Pattern for Order Processing and Portfolio Update:
+
 ==================================================================================
 واریز یا برداشت کردن پول 
 ==================================================================================
@@ -101,3 +103,12 @@ Reserve سیستم باید یک بار دیگر نوشته شود .
 use object storage for identity ??
 
 add Schema for all projects ; 
+
+
+
+   public AddByType AddByType { get; set; }
+   Add In Classes .
+
+   هر ادمین میتواند مثلاً 100 تا اضافه کند این را هم اضافه کن .
+
+

@@ -1,11 +1,16 @@
-﻿using BrokeragePlatform.Application;
+﻿using Asp.Versioning;
+using BrokeragePlatform.Api.Extensions;
+using BrokeragePlatform.Api.Wrappers;
+using BrokeragePlatform.Application;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using OpenTelemetry.Trace;
 
 namespace BrokeragePlatform.Api.Controllers
 {
-    [Route("api/[controller]")]
     [ApiController]
+    [ApiVersion(1)]
+    [Route("v{v:apiVersion}/[controller]/[action]")]
     public class PortfolioController : ControllerBase
     {
         private readonly IPortfolioService _portfolioService;
@@ -15,17 +20,20 @@ namespace BrokeragePlatform.Api.Controllers
             _portfolioService = portfolioService;
         }
 
-        [HttpPost("reserve")]
+
+
+        [ApiVersion(1)]
+        [HttpPost()]
         public async Task<IActionResult> ReserveQuantity(Guid investorId, int symbolId, long amount)
         {
             try
             {
-                var reservedQuantity = await _portfolioService.ReserveQuantity(request.InvestorId, request.SymbolId, request.Amount);
-                return Ok(reservedQuantity);
+                var reservedQuantity = await _portfolioService.ReserveQuantity(investorId, symbolId, amount);
+                return Result.Success<long>(reservedQuantity,System.Net.HttpStatusCode.OK).ToActionResult();
             }
             catch (Exception ex)
             {
-                return BadRequest(ex.Message);
+                return Result.Failure<long>(new Error("Internal.Error", "An internal error occurred")).ToActionResult();
             }
         }
     }

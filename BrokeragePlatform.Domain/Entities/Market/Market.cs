@@ -23,6 +23,8 @@ public class Market
 
     public DateTime CreatedAt { get; private set; }
 
+    public AddByType AddByType { get; set; }
+
 
     protected Market() { }
 

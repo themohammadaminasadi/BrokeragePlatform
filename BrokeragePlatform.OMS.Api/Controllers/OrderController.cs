@@ -25,17 +25,20 @@ public class OrderController : ControllerBase
     private IInvestorApiClient _investorApiClient;
     private ISymbolApiClient _symbolApiClient;
     private IWalletApiClient _walletApiClient;
+    private readonly IProfileApiClient _profileApiClient;
     private IOrderService _orderService;
     private ISender _sender;
     public OrderController(
         IInvestorApiClient investorApiClient, ISymbolApiClient symbolApiClient
         , IWalletApiClient walletApiClient
+        , IProfileApiClient profileApiClient
         , IOrderService orderService
         , ISender sender)
     {
         _investorApiClient = investorApiClient;
         _symbolApiClient = symbolApiClient;
         _walletApiClient = walletApiClient;
+        _profileApiClient = profileApiClient;
         _orderService = orderService;
         _sender = sender;
     }
@@ -246,10 +249,7 @@ public class OrderController : ControllerBase
 
         //Exsist Symbol ? 
 
-        var checkSymbol = await _symbolApiClient.CheckSymbolEligibility(dto.Price.Value, dto.SymbolCode);
-
-        if (!checkSymbol)
-            return BadRequest("پردازش نماد با مشکل رو به رو شده است.");
+       
 
 
         //Get Info Symbol 
@@ -258,6 +258,32 @@ public class OrderController : ControllerBase
 
         if (symbol == null)
             return BadRequest("نماد وجود ندارد");
+
+
+        long Price = 0;
+
+        // قیمت را خود بازار انتخاب کند
+        if (dto.Type == OrderType.Market)
+        {
+            Price = 0;
+        }
+
+        // قیمت را خود کاربر وارد کرده است
+        if (dto.Type == OrderType.Limit)
+        {
+            if (dto.Price is not null || dto.Price <= 0)
+            {
+                return BadRequest("قیمت سفارش نامعتبر است.");
+            }
+
+            var checkSymbol = await _symbolApiClient.CheckSymbolEligibility(dto.Price.Value, dto.SymbolCode);
+
+            if (!checkSymbol)
+                return BadRequest("پردازش نماد با مشکل رو به رو شده است.");
+
+            Price = dto.Price.Value;
+
+        }
 
 
         var orderPrice = dto.Price * dto.Quantity;
@@ -289,9 +315,14 @@ public class OrderController : ControllerBase
 
         if (dto.Side == OrderSide.Sell)
         {
-
-
             //Reserve Quantity From Portfolio :
+
+            var reserveQuantity = await _profileApiClient.ReserveQuantity(dto.InvestorId, symbol.Id, dto.Quantity);
+
+            if (!reserveQuantity)
+                return BadRequest("امکان رزرو اولیه از پرتفوی شما وجود ندارد");
+
+            
         }
 
 
@@ -299,12 +330,7 @@ public class OrderController : ControllerBase
         //IF Order Was Buy 
 
 
-        long Price = 0;
-
-        if (dto.Type == OrderType.Limit && dto.Price is not null)
-        {
-            Price = dto.Price.Value;
-        }
+      
 
         AddOrderCommand orderRequest =
                 new AddOrderCommand

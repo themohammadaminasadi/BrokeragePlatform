@@ -25,6 +25,9 @@ namespace BrokeragePlatform.MarketSimulator.Infrastructure.Persistence.Contexts
         public DbSet<Trade> Trades { get; set; }
 
 
+
+
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
         
